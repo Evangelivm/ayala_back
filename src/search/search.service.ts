@@ -1212,15 +1212,14 @@ export class SearchService implements OnModuleInit {
         });
         continue;
       }
-      // Centro de costo de los ítems: coincidencia parcial
-      if (campo === 'centro_costo') {
-        const patron = String(valor).replace(/[\\*?]/g, (c) => `\\${c}`);
+      // Vehículo asignado a la orden o a cualquiera de sus ítems
+      if (campo === 'vehiculo') {
         filterClauses.push({
-          wildcard: {
-            'centros_costo_items.keyword': {
-              value: `*${patron}*`,
-              case_insensitive: true,
-            },
+          bool: {
+            should: ['placa_unidad.keyword', 'placas_items.keyword'].map(
+              (c) => ({ term: { [c]: valor } }),
+            ),
+            minimum_should_match: 1,
           },
         });
         continue;
@@ -1235,6 +1234,12 @@ export class SearchService implements OnModuleInit {
       filterClauses.push({ term: { [campoTerm]: valor } });
     }
 
+    // Un código (RC-004, placa, N° de orden) debe coincidir tal cual: con
+    // fuzziness "004" también traía "001" o "014"
+    const esCodigo =
+      (index === 'ordenes_compra' || index === 'ordenes_servicio') &&
+      /^\S*\d\S*$/.test(trimmedQ);
+
     const esQuery: any = trimmedQ
       ? {
           bool: {
@@ -1243,9 +1248,13 @@ export class SearchService implements OnModuleInit {
                 multi_match: {
                   query: trimmedQ,
                   fields: searchFields[index],
-                  type: 'best_fields',
-                  fuzziness: 'AUTO',
-                  operator: 'and',
+                  ...(esCodigo
+                    ? { type: 'phrase' }
+                    : {
+                        type: 'best_fields',
+                        fuzziness: 'AUTO',
+                        operator: 'and',
+                      }),
                 },
               },
               ...(isNumericQ
@@ -1879,10 +1888,22 @@ export class SearchService implements OnModuleInit {
         : {}),
     };
 
-    if (filtros.centro_costo) {
-      where.detalles_orden_compra = {
-        some: { centro_costo: { contains: String(filtros.centro_costo) } },
-      };
+    if (filtros.vehiculo) {
+      const ids = (
+        await this.prisma.camiones.findMany({
+          where: { placa: String(filtros.vehiculo) },
+          select: { id_camion: true },
+        })
+      ).map((c) => c.id_camion);
+      where.AND = [
+        ...(where.AND || []),
+        {
+          OR: [
+            { id_camion: { in: ids } },
+            { detalles_orden_compra: { some: { id_camion: { in: ids } } } },
+          ],
+        },
+      ];
     }
 
     const [total, ordenes] = await Promise.all([
@@ -2053,10 +2074,22 @@ export class SearchService implements OnModuleInit {
         : {}),
     };
 
-    if (filtros.centro_costo) {
-      where.detalles_orden_servicio = {
-        some: { centro_costo: { contains: String(filtros.centro_costo) } },
-      };
+    if (filtros.vehiculo) {
+      const ids = (
+        await this.prisma.camiones.findMany({
+          where: { placa: String(filtros.vehiculo) },
+          select: { id_camion: true },
+        })
+      ).map((c) => c.id_camion);
+      where.AND = [
+        ...(where.AND || []),
+        {
+          OR: [
+            { id_camion: { in: ids } },
+            { detalles_orden_servicio: { some: { id_camion: { in: ids } } } },
+          ],
+        },
+      ];
     }
 
     const [total, ordenes] = await Promise.all([
