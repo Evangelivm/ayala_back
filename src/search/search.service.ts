@@ -166,6 +166,14 @@ export class SearchService implements OnModuleInit {
             condicion: { type: 'keyword' },
             tipo_detraccion: { type: 'keyword' },
             items_texto: { type: 'text', analyzer: 'standard' },
+            placas_items: {
+              type: 'text',
+              fields: { keyword: { type: 'keyword' } },
+            },
+            centros_costo_items: {
+              type: 'text',
+              fields: { keyword: { type: 'keyword' } },
+            },
             total: { type: 'text' },
             deleted_at: { type: 'date' },
           },
@@ -227,6 +235,14 @@ export class SearchService implements OnModuleInit {
             condicion: { type: 'keyword' },
             tipo_detraccion: { type: 'keyword' },
             items_texto: { type: 'text', analyzer: 'standard' },
+            placas_items: {
+              type: 'text',
+              fields: { keyword: { type: 'keyword' } },
+            },
+            centros_costo_items: {
+              type: 'text',
+              fields: { keyword: { type: 'keyword' } },
+            },
             total: { type: 'text' },
             deleted_at: { type: 'date' },
           },
@@ -498,6 +514,33 @@ export class SearchService implements OnModuleInit {
     );
   }
 
+  /** Códigos de centro de costo (sin repetir) de los ítems de una orden */
+  private centrosCostoItems(
+    detalles: Array<{ centro_costo?: string | null }> | null | undefined,
+  ): string[] | null {
+    const codigos = [
+      ...new Set(
+        (detalles || []).map((d) => d.centro_costo?.trim()).filter(Boolean),
+      ),
+    ] as string[];
+    return codigos.length > 0 ? codigos : null;
+  }
+
+  /** Placas (sin repetir) de los vehículos asignados a los ítems */
+  private placasItems(
+    detalles: Array<{ id_camion?: number | null }> | null | undefined,
+    camionesMap: Map<number, any>,
+  ): string[] | null {
+    const placas = [
+      ...new Set(
+        (detalles || [])
+          .map((d) => d.id_camion && camionesMap.get(d.id_camion)?.placa)
+          .filter(Boolean),
+      ),
+    ] as string[];
+    return placas.length > 0 ? placas : null;
+  }
+
   private async buildOrdenCompraDoc(id: number) {
     const orden = await this.prismaThird.ordenes_compra.findUnique({
       where: { id_orden_compra: id },
@@ -510,6 +553,10 @@ export class SearchService implements OnModuleInit {
           orden.grupo_id,
         ) ?? null)
       : null;
+
+    const camionesItems = await this.buildCamionesMap(
+      ((orden as any).detalles_orden_compra || []).map((d: any) => d.id_camion),
+    );
 
     return {
       id: orden.id_orden_compra,
@@ -544,6 +591,13 @@ export class SearchService implements OnModuleInit {
       condicion: orden.condicion || null,
       tipo_detraccion: orden.tipo_detraccion || null,
       items_texto: this.itemsTexto((orden as any).detalles_orden_compra),
+      placas_items: this.placasItems(
+        (orden as any).detalles_orden_compra,
+        camionesItems,
+      ),
+      centros_costo_items: this.centrosCostoItems(
+        (orden as any).detalles_orden_compra,
+      ),
       total: orden.total != null ? orden.total.toString() : null,
       deleted_at: orden.deleted_at
         ? dayjs(orden.deleted_at).toISOString()
@@ -563,6 +617,10 @@ export class SearchService implements OnModuleInit {
           await obtenerCodigosGrupos(this.prismaThird, [(orden as any).grupo_id])
         ).get((orden as any).grupo_id) ?? null)
       : null;
+
+    const camionesItems = await this.buildCamionesMap(
+      ((orden as any).detalles_orden_servicio || []).map((d: any) => d.id_camion),
+    );
 
     return {
       id: (orden as any).id_orden_servicio,
@@ -597,6 +655,13 @@ export class SearchService implements OnModuleInit {
       condicion: (orden as any).condicion || null,
       tipo_detraccion: (orden as any).tipo_detraccion || null,
       items_texto: this.itemsTexto((orden as any).detalles_orden_servicio),
+      placas_items: this.placasItems(
+        (orden as any).detalles_orden_servicio,
+        camionesItems,
+      ),
+      centros_costo_items: this.centrosCostoItems(
+        (orden as any).detalles_orden_servicio,
+      ),
       total: (orden as any).total != null ? (orden as any).total.toString() : null,
       deleted_at: (orden as any).deleted_at
         ? dayjs((orden as any).deleted_at).toISOString()
@@ -717,7 +782,7 @@ export class SearchService implements OnModuleInit {
         })
       ).filter((h) => !presentes.has(h.id_orden_compra));
       const camionesMap = await this.buildCamionesMap(
-        hermanas.map((o) => o.id_camion),
+        hermanas.flatMap((o) => this.idsCamion(o, o.detalles_orden_compra)),
       );
       return [
         ...data,
@@ -733,7 +798,7 @@ export class SearchService implements OnModuleInit {
       })
     ).filter((h) => !presentes.has(h.id_orden_servicio));
     const camionesMap = await this.buildCamionesMap(
-      hermanas.map((o) => o.id_camion),
+      hermanas.flatMap((o) => this.idsCamion(o, o.detalles_orden_servicio)),
     );
     return [
       ...data,
@@ -831,7 +896,7 @@ export class SearchService implements OnModuleInit {
       include: { proveedores: true, detalles_orden_compra: true },
     });
     const camionesMapOC = await this.buildCamionesMap(
-      ordCompra.map((o) => o.id_camion),
+      ordCompra.flatMap((o) => this.idsCamion(o, o.detalles_orden_compra)),
     );
 
     const codigosOC = await obtenerCodigosGrupos(
@@ -880,6 +945,13 @@ export class SearchService implements OnModuleInit {
           condicion: o.condicion || null,
           tipo_detraccion: o.tipo_detraccion || null,
           items_texto: this.itemsTexto((o as any).detalles_orden_compra),
+          placas_items: this.placasItems(
+            (o as any).detalles_orden_compra,
+            camionesMapOC,
+          ),
+          centros_costo_items: this.centrosCostoItems(
+            (o as any).detalles_orden_compra,
+          ),
           total: o.total != null ? o.total.toString() : null,
           deleted_at: o.deleted_at ? dayjs(o.deleted_at).toISOString() : null,
         },
@@ -895,7 +967,7 @@ export class SearchService implements OnModuleInit {
       include: { proveedores: true, detalles_orden_servicio: true },
     });
     const camionesMapOS = await this.buildCamionesMap(
-      ordServicio.map((o) => (o as any).id_camion),
+      ordServicio.flatMap((o) => this.idsCamion(o, o.detalles_orden_servicio)),
     );
 
     const codigosOS = await obtenerCodigosGrupos(
@@ -947,6 +1019,13 @@ export class SearchService implements OnModuleInit {
           condicion: (o as any).condicion || null,
           tipo_detraccion: (o as any).tipo_detraccion || null,
           items_texto: this.itemsTexto((o as any).detalles_orden_servicio),
+          placas_items: this.placasItems(
+            (o as any).detalles_orden_servicio,
+            camionesMapOS,
+          ),
+          centros_costo_items: this.centrosCostoItems(
+            (o as any).detalles_orden_servicio,
+          ),
           total: (o as any).total != null ? (o as any).total.toString() : null,
           deleted_at: (o as any).deleted_at
             ? dayjs((o as any).deleted_at).toISOString()
@@ -1016,6 +1095,7 @@ export class SearchService implements OnModuleInit {
         'ruc_proveedor',
         'estado',
         'placa_unidad',
+        'placas_items',
         'nombre_chofer',
         'apellido_chofer',
         'chofer',
@@ -1029,6 +1109,7 @@ export class SearchService implements OnModuleInit {
         'condicion',
         'tipo_detraccion',
         'items_texto',
+        'centros_costo_items',
         'total',
       ],
       ordenes_servicio: [
@@ -1038,6 +1119,7 @@ export class SearchService implements OnModuleInit {
         'ruc_proveedor',
         'estado',
         'placa_unidad',
+        'placas_items',
         'nombre_chofer',
         'apellido_chofer',
         'chofer',
@@ -1051,6 +1133,7 @@ export class SearchService implements OnModuleInit {
         'condicion',
         'tipo_detraccion',
         'items_texto',
+        'centros_costo_items',
         'total',
       ],
       facturas: [
@@ -1129,6 +1212,19 @@ export class SearchService implements OnModuleInit {
         });
         continue;
       }
+      // Centro de costo de los ítems: coincidencia parcial
+      if (campo === 'centro_costo') {
+        const patron = String(valor).replace(/[\\*?]/g, (c) => `\\${c}`);
+        filterClauses.push({
+          wildcard: {
+            'centros_costo_items.keyword': {
+              value: `*${patron}*`,
+              case_insensitive: true,
+            },
+          },
+        });
+        continue;
+      }
       // placa_unidad/chofer se mapean como `text` (para soportar búsqueda
       // libre parcial); el filtro exacto del dropdown debe apuntar a su
       // subcampo `.keyword`, que sí es un término no analizado.
@@ -1163,6 +1259,33 @@ export class SearchService implements OnModuleInit {
                     {
                       wildcard: {
                         'numero_orden.keyword': {
+                          value: `*${wildcardQ}*`,
+                          case_insensitive: true,
+                        },
+                      },
+                    },
+                  ]
+                : []),
+              // Placa parcial, de la orden o de alguno de sus ítems
+              ...(trimmedQ.length >= 3 &&
+              (index === 'ordenes_compra' || index === 'ordenes_servicio')
+                ? ['placa_unidad.keyword', 'placas_items.keyword'].map(
+                    (campo) => ({
+                      wildcard: {
+                        [campo]: {
+                          value: `*${wildcardQ}*`,
+                          case_insensitive: true,
+                        },
+                      },
+                    }),
+                  )
+                : []),
+              // Código parcial de centro de costo de algún ítem
+              ...(index === 'ordenes_compra' || index === 'ordenes_servicio'
+                ? [
+                    {
+                      wildcard: {
+                        'centros_costo_items.keyword': {
                           value: `*${wildcardQ}*`,
                           case_insensitive: true,
                         },
@@ -1730,6 +1853,7 @@ export class SearchService implements OnModuleInit {
                     OR: [
                       { codigo_item: { contains: q } },
                       { descripcion_item: { contains: q } },
+                      { centro_costo: { contains: q } },
                     ],
                   },
                 },
@@ -1738,7 +1862,14 @@ export class SearchService implements OnModuleInit {
                 ? [{ estado: { in: estadosMatch } }]
                 : []),
               ...(camionIds.length > 0
-                ? [{ id_camion: { in: camionIds } }]
+                ? [
+                    { id_camion: { in: camionIds } },
+                    {
+                      detalles_orden_compra: {
+                        some: { id_camion: { in: camionIds } },
+                      },
+                    },
+                  ]
                 : []),
               ...(/^\d+$/.test(q.trim())
                 ? [{ id_orden_compra: parseInt(q.trim()) }]
@@ -1747,6 +1878,12 @@ export class SearchService implements OnModuleInit {
           }
         : {}),
     };
+
+    if (filtros.centro_costo) {
+      where.detalles_orden_compra = {
+        some: { centro_costo: { contains: String(filtros.centro_costo) } },
+      };
+    }
 
     const [total, ordenes] = await Promise.all([
       this.prismaThird.ordenes_compra.count({ where }),
@@ -1763,7 +1900,7 @@ export class SearchService implements OnModuleInit {
     ]);
 
     const camionesMap = await this.buildCamionesMap(
-      ordenes.map((o) => o.id_camion),
+      ordenes.flatMap((o) => this.idsCamion(o, o.detalles_orden_compra)),
     );
     return {
       data: ordenes.map((o) => this.mapOrdenCompra(o, camionesMap)),
@@ -1781,7 +1918,7 @@ export class SearchService implements OnModuleInit {
       },
     });
     const camionesMap = await this.buildCamionesMap(
-      ordenes.map((o) => o.id_camion),
+      ordenes.flatMap((o) => this.idsCamion(o, o.detalles_orden_compra)),
     );
     return ordenes.map((o) => this.mapOrdenCompra(o, camionesMap));
   }
@@ -1807,6 +1944,29 @@ export class SearchService implements OnModuleInit {
     return map;
   }
 
+  /** Camiones de la orden (formato v1) y de cada ítem (formato v2) */
+  private idsCamion(
+    orden: { id_camion?: number | null },
+    detalles: Array<{ id_camion?: number | null }> | null | undefined,
+  ): (number | null)[] {
+    return [
+      orden.id_camion ?? null,
+      ...(detalles || []).map((d) => d.id_camion ?? null),
+    ];
+  }
+
+  private itemsConPlaca(
+    detalles: any[] | null | undefined,
+    camionesMap: Map<number, any>,
+  ) {
+    return (detalles || []).map((d) => ({
+      ...d,
+      placa_vehiculo: d.id_camion
+        ? camionesMap.get(d.id_camion)?.placa || null
+        : null,
+    }));
+  }
+
   private mapOrdenCompra(
     orden: any,
     camionesMap: Map<number, any> = new Map(),
@@ -1822,7 +1982,7 @@ export class SearchService implements OnModuleInit {
         : null,
       nombre_proveedor: orden.proveedores?.nombre_proveedor || null,
       ruc_proveedor: orden.proveedores?.ruc || null,
-      items: orden.detalles_orden_compra || [],
+      items: this.itemsConPlaca(orden.detalles_orden_compra, camionesMap),
       unidad_id: orden.id_camion || null,
       placa_unidad: camion?.placa || null,
       tipo_unidad: camion?.tipo || null,
@@ -1867,6 +2027,7 @@ export class SearchService implements OnModuleInit {
                     OR: [
                       { codigo_item: { contains: q } },
                       { descripcion_item: { contains: q } },
+                      { centro_costo: { contains: q } },
                     ],
                   },
                 },
@@ -1875,7 +2036,14 @@ export class SearchService implements OnModuleInit {
                 ? [{ estado: { in: estadosMatch } }]
                 : []),
               ...(camionIds.length > 0
-                ? [{ id_camion: { in: camionIds } }]
+                ? [
+                    { id_camion: { in: camionIds } },
+                    {
+                      detalles_orden_servicio: {
+                        some: { id_camion: { in: camionIds } },
+                      },
+                    },
+                  ]
                 : []),
               ...(/^\d+$/.test(q.trim())
                 ? [{ id_orden_servicio: parseInt(q.trim()) }]
@@ -1884,6 +2052,12 @@ export class SearchService implements OnModuleInit {
           }
         : {}),
     };
+
+    if (filtros.centro_costo) {
+      where.detalles_orden_servicio = {
+        some: { centro_costo: { contains: String(filtros.centro_costo) } },
+      };
+    }
 
     const [total, ordenes] = await Promise.all([
       this.prismaThird.ordenes_servicio.count({ where }),
@@ -1900,7 +2074,7 @@ export class SearchService implements OnModuleInit {
     ]);
 
     const camionesMap = await this.buildCamionesMap(
-      ordenes.map((o) => o.id_camion),
+      ordenes.flatMap((o) => this.idsCamion(o, o.detalles_orden_servicio)),
     );
     return {
       data: ordenes.map((o) => this.mapOrdenServicio(o, camionesMap)),
@@ -1918,7 +2092,7 @@ export class SearchService implements OnModuleInit {
       },
     });
     const camionesMap = await this.buildCamionesMap(
-      ordenes.map((o) => o.id_camion),
+      ordenes.flatMap((o) => this.idsCamion(o, o.detalles_orden_servicio)),
     );
     return ordenes.map((o) => this.mapOrdenServicio(o, camionesMap));
   }
@@ -1938,7 +2112,7 @@ export class SearchService implements OnModuleInit {
         : null,
       nombre_proveedor: orden.proveedores?.nombre_proveedor || null,
       ruc_proveedor: orden.proveedores?.ruc || null,
-      items: orden.detalles_orden_servicio || [],
+      items: this.itemsConPlaca(orden.detalles_orden_servicio, camionesMap),
       unidad_id: orden.id_camion || null,
       placa_unidad: camion?.placa || null,
       tipo_unidad: camion?.tipo || null,

@@ -58,6 +58,7 @@ export class SearchController {
     @Query('procedePago') procedePago?: string,
     @Query('condicion') condicion?: string,
     @Query('agrupar') agrupar?: string,
+    @Query('centroCosto') centroCosto?: string,
   ) {
     const { data, total } = await this.searchService.search(
       'ordenes_compra',
@@ -75,6 +76,7 @@ export class SearchController {
         jefeProyecto,
         procedePago,
         condicion,
+        centroCosto,
       }),
       'desc',
       agrupar === 'true',
@@ -98,6 +100,7 @@ export class SearchController {
     @Query('procedePago') procedePago?: string,
     @Query('condicion') condicion?: string,
     @Query('agrupar') agrupar?: string,
+    @Query('centroCosto') centroCosto?: string,
   ) {
     const { data, total } = await this.searchService.search(
       'ordenes_servicio',
@@ -115,6 +118,7 @@ export class SearchController {
         jefeProyecto,
         procedePago,
         condicion,
+        centroCosto,
       }),
       'desc',
       agrupar === 'true',
@@ -172,6 +176,7 @@ export class SearchController {
     jefeProyecto?: string;
     procedePago?: string;
     condicion?: string;
+    centroCosto?: string;
   }): Record<string, string | boolean> {
     const filtros: Record<string, string | boolean> = {};
     if (params.estado) filtros.estado = params.estado;
@@ -191,6 +196,9 @@ export class SearchController {
     if (params.procedePago) filtros.procede_pago = params.procedePago;
     if (params.condicion === 'CREDITO' || params.condicion === 'CONTADO') {
       filtros.condicion_pago = params.condicion;
+    }
+    if (params.centroCosto?.trim()) {
+      filtros.centro_costo = params.centroCosto.trim();
     }
     return filtros;
   }
