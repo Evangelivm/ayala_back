@@ -2360,6 +2360,7 @@ export class OrdenServicioService {
       if (this.searchService) {
         this.searchService.reindexOne('ordenes_servicio', id);
       }
+      this.websocketGateway.emitOrdenServicioUpdate();
     } catch (error) {
       if (error instanceof BadRequestException) {
         throw error;
@@ -2396,6 +2397,7 @@ export class OrdenServicioService {
       if (this.searchService) {
         this.searchService.reindexOne('ordenes_servicio', id);
       }
+      this.websocketGateway.emitOrdenServicioUpdate();
     } catch (error) {
       if (error instanceof BadRequestException) {
         throw error;
@@ -3201,7 +3203,7 @@ export class OrdenServicioService {
       },
     });
 
-    return Promise.all(
+    const results = await Promise.all(
       rows.map((row) => {
         if (row.id_detalle) {
           return this.prismaThird.multifactura_detalle.update({
@@ -3225,6 +3227,8 @@ export class OrdenServicioService {
         });
       }),
     );
+    this.websocketGateway.emitOrdenServicioUpdate();
+    return results;
   }
 
   async updateMultifacturaFileUrl(
@@ -3232,10 +3236,12 @@ export class OrdenServicioService {
     tipo: 'factura' | 'guia',
     url: string,
   ) {
-    return this.prismaThird.multifactura_detalle.update({
+    const detalle = await this.prismaThird.multifactura_detalle.update({
       where: { id_detalle: detalleId },
       data: tipo === 'factura' ? { url_factura: url } : { url_guia: url },
     });
+    this.websocketGateway.emitOrdenServicioUpdate();
+    return detalle;
   }
 
   async saveBackendLogs(id: number, logs: string): Promise<void> {
