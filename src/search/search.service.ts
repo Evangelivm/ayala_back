@@ -367,6 +367,16 @@ export class SearchService implements OnModuleInit {
     }
   }
 
+  /** Hace visibles de inmediato en las búsquedas los documentos recién escritos */
+  async refresh(index: SearchIndex): Promise<void> {
+    if (!this.esAvailable) return;
+    try {
+      await this.client.indices.refresh({ index });
+    } catch (error) {
+      this.logger.warn(`ES refresh error (${index}): ${error.message}`);
+    }
+  }
+
   async deleteDoc(index: SearchIndex, id: string): Promise<void> {
     if (!this.esAvailable) return;
     try {
@@ -1196,6 +1206,15 @@ export class SearchService implements OnModuleInit {
         });
         continue;
       }
+      // Rango de fecha de la orden (compra/servicio)
+      if (campo === 'fecha_orden_desde') {
+        filterClauses.push({ range: { fecha_orden: { gte: valor } } });
+        continue;
+      }
+      if (campo === 'fecha_orden_hasta') {
+        filterClauses.push({ range: { fecha_orden: { lte: valor } } });
+        continue;
+      }
       // Rango de fecha de emisión (facturas)
       if (campo === 'fecha_emision_desde') {
         filterClauses.push({ range: { fecha_emision: { gte: valor } } });
@@ -1738,6 +1757,16 @@ export class SearchService implements OnModuleInit {
       where.fecha_registro = {
         gte: new Date(`${dia}T00:00:00.000Z`),
         lte: new Date(`${dia}T23:59:59.999Z`),
+      };
+    }
+    if (filtros.fecha_orden_desde || filtros.fecha_orden_hasta) {
+      where.fecha_orden = {
+        ...(filtros.fecha_orden_desde
+          ? { gte: new Date(`${filtros.fecha_orden_desde}T00:00:00.000Z`) }
+          : {}),
+        ...(filtros.fecha_orden_hasta
+          ? { lte: new Date(`${filtros.fecha_orden_hasta}T00:00:00.000Z`) }
+          : {}),
       };
     }
     if (filtros.auto_administrador !== undefined) {

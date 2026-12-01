@@ -59,6 +59,8 @@ export class SearchController {
     @Query('condicion') condicion?: string,
     @Query('agrupar') agrupar?: string,
     @Query('vehiculo') vehiculo?: string,
+    @Query('fechaDesde') fechaDesde?: string,
+    @Query('fechaHasta') fechaHasta?: string,
   ) {
     const { data, total } = await this.searchService.search(
       'ordenes_compra',
@@ -77,6 +79,8 @@ export class SearchController {
         procedePago,
         condicion,
         vehiculo,
+        fechaDesde,
+        fechaHasta,
       }),
       'desc',
       agrupar === 'true',
@@ -101,6 +105,8 @@ export class SearchController {
     @Query('condicion') condicion?: string,
     @Query('agrupar') agrupar?: string,
     @Query('vehiculo') vehiculo?: string,
+    @Query('fechaDesde') fechaDesde?: string,
+    @Query('fechaHasta') fechaHasta?: string,
   ) {
     const { data, total } = await this.searchService.search(
       'ordenes_servicio',
@@ -119,6 +125,8 @@ export class SearchController {
         procedePago,
         condicion,
         vehiculo,
+        fechaDesde,
+        fechaHasta,
       }),
       'desc',
       agrupar === 'true',
@@ -177,6 +185,8 @@ export class SearchController {
     procedePago?: string;
     condicion?: string;
     vehiculo?: string;
+    fechaDesde?: string;
+    fechaHasta?: string;
   }): Record<string, string | boolean> {
     const filtros: Record<string, string | boolean> = {};
     if (params.estado) filtros.estado = params.estado;
@@ -198,6 +208,8 @@ export class SearchController {
       filtros.condicion_pago = params.condicion;
     }
     if (params.vehiculo) filtros.vehiculo = params.vehiculo;
+    if (params.fechaDesde) filtros.fecha_orden_desde = params.fechaDesde;
+    if (params.fechaHasta) filtros.fecha_orden_hasta = params.fechaHasta;
     return filtros;
   }
 }

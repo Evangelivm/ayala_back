@@ -14,6 +14,7 @@ import {
 import { Prisma } from '@generated/prisma/client';
 import { generarIdentificadorAleatorio } from '../utils/codigo-generator';
 import { SearchService } from '../search/search.service';
+import { WebsocketGateway } from '../websocket/websocket.gateway';
 import * as dayjs from 'dayjs';
 import * as utc from 'dayjs/plugin/utc';
 import * as timezone from 'dayjs/plugin/timezone';
@@ -30,7 +31,26 @@ export class ProgramacionService {
   constructor(
     private prisma: PrismaService,
     @Optional() private readonly searchService?: SearchService,
+    @Optional() private readonly websocketGateway?: WebsocketGateway,
   ) {}
+
+  /**
+   * Actualiza el buscador y recién después avisa a las pantallas abiertas,
+   * para que al volver a consultar ya encuentren el dato nuevo.
+   * Se llama sin await: no debe demorar ni romper la operación principal.
+   */
+  async notificarCambio(ids: number[]): Promise<void> {
+    try {
+      // En serie para no ocupar muchas conexiones a la vez
+      for (const id of ids) {
+        await this.searchService?.reindexOne('programacion_tecnica', id);
+      }
+      await this.searchService?.refresh('programacion_tecnica');
+      this.websocketGateway?.emitProgramacionTecnicaUpdate();
+    } catch (error: any) {
+      this.logger.warn(`No se pudo notificar el cambio: ${error.message}`);
+    }
+  }
 
   // Función helper para capitalizar cada palabra
   private capitalizeWords(text: string | null): string | null {
@@ -40,6 +60,19 @@ export class ProgramacionService {
       .split(' ')
       .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
       .join(' ');
+  }
+
+  /** Indexa y avisa los registros técnicos recién creados */
+  async notificarNuevos(identificadores: string[]): Promise<void> {
+    try {
+      const nuevos = await this.prisma.programacion_tecnica.findMany({
+        where: { identificador_unico: { in: identificadores } },
+        select: { id: true },
+      });
+      await this.notificarCambio(nuevos.map((r) => r.id));
+    } catch (error: any) {
+      this.logger.warn(`No se pudo indexar: ${error.message}`);
+    }
   }
 
   async createBatch(
@@ -177,68 +210,11 @@ export class ProgramacionService {
         `Inserción masiva completada en ${processingTime}ms: ${result.count} en programacion, ${result.countTecnica} en programacion_tecnica`,
       );
 
-      // Indexar nuevos registros en Elasticsearch (fire-and-forget)
-      if (this.searchService) {
-        const identifUnicos = programacionData
-          .map((p) => p.identificador_unico)
-          .filter(Boolean);
-        if (identifUnicos.length > 0) {
-          const newRecords = await this.prisma.$queryRaw<any[]>(
-            Prisma.sql`
-              SELECT pt.id, pt.fecha, pt.identificador_unico, pt.estado_programacion,
-                     pt.programacion, pt.m3,
-                     c.placa AS unidad_placa,
-                     COALESCE(pt.nombre_chofer_registro, c.nombre_chofer) AS nombre_chofer,
-                     COALESCE(pt.apellido_chofer_registro, c.apellido_chofer) AS apellido_chofer,
-                     e.razon_social AS empresa_razon_social,
-                     p.nombre AS nombre_proyecto,
-                     sp.nombre AS nombre_subproyecto
-              FROM programacion_tecnica pt
-              LEFT JOIN camiones c ON pt.unidad = c.id_camion
-              LEFT JOIN empresas_2025 e
-                     ON pt.proveedor COLLATE utf8mb4_unicode_ci = e.codigo COLLATE utf8mb4_unicode_ci
-              LEFT JOIN proyecto p ON pt.id_proyecto = p.id_proyecto
-              LEFT JOIN subproyectos sp ON pt.id_subproyecto = sp.id_subproyecto
-              WHERE pt.identificador_unico IN (${Prisma.join(identifUnicos)})
-            `,
-          );
-          const capitalize = (s: string | null) =>
-            s
-              ? s
-                  .toLowerCase()
-                  .split(' ')
-                  .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-                  .join(' ')
-              : null;
-          for (const r of newRecords) {
-            const apellidos_nombres =
-              [capitalize(r.nombre_chofer), capitalize(r.apellido_chofer)]
-                .filter(Boolean)
-                .join(' ') || null;
-            const fechaStr = r.fecha
-              ? dayjs(r.fecha).format('YYYY-MM-DD')
-              : null;
-            this.searchService.indexDoc(
-              'programacion_tecnica',
-              r.id.toString(),
-              {
-                id: r.id,
-                fecha: fechaStr,
-                fecha_str: fechaStr,
-                proveedor: r.empresa_razon_social || null,
-                apellidos_nombres,
-                proyectos: r.nombre_subproyecto || r.nombre_proyecto || null,
-                unidad: r.unidad_placa || null,
-                programacion: r.programacion || null,
-                m3: r.m3 != null ? r.m3.toString() : null,
-                identificador_unico: r.identificador_unico,
-                estado_programacion: r.estado_programacion,
-                deleted_at: null,
-              },
-            );
-          }
-        }
-      }
+      // Indexar los nuevos registros y avisar a las pantallas (fire-and-forget)
+      const identifUnicos = programacionData
+        .map((p) => p.identificador_unico)
+        .filter((i): i is string => !!i);
+      void this.notificarNuevos(identifUnicos);
 
       return {
         message:
@@ -373,10 +349,7 @@ export class ProgramacionService {
         });
       }
 
-      // Actualizar en Elasticsearch (fire-and-forget)
-      if (this.searchService) {
-        this.searchService.reindexOne('programacion_tecnica', id);
-      }
+      void this.notificarCambio([id]);
 
       return { message: 'Registro marcado como eliminado exitosamente' };
     } catch (error: any) {
@@ -420,10 +393,7 @@ export class ProgramacionService {
         });
       }
 
-      // Actualizar en Elasticsearch (fire-and-forget)
-      if (this.searchService) {
-        this.searchService.reindexOne('programacion_tecnica', id);
-      }
+      void this.notificarCambio([id]);
 
       return { message: 'Registro restaurado exitosamente' };
     } catch (error: any) {
@@ -840,6 +810,8 @@ export class ProgramacionService {
         `Programación técnica con ID ${id} actualizada exitosamente`,
       );
 
+      void this.notificarCambio([id]);
+
       return {
         message: 'Programación técnica actualizada exitosamente',
         data: updatedRecord,
@@ -873,6 +845,7 @@ export class ProgramacionService {
       where: { id },
       data: { numero_orden: numeroOrden || null },
     });
+    void this.notificarCambio([id]);
     return { message: 'numero_orden actualizado', data: updated };
   }
 

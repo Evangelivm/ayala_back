@@ -64,6 +64,11 @@ export class WebsocketGateway
     this.server.emit('siguienteNumeroGuiaRemision', data);
   }
 
+  // Emitir cuando se crea, edita, elimina o restaura una programación técnica
+  emitProgramacionTecnicaUpdate() {
+    this.server?.emit('programacionTecnicaUpdated');
+  }
+
   // Emitir cuando una programación técnica se completa (GRE procesada)
   emitProgTecnicaCompletada(data: {
     id: number;

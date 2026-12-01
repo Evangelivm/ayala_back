@@ -5,6 +5,7 @@ import {
   InternalServerErrorException,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { ProgramacionService } from '../programacion/programacion.service';
 import {
   type CreateAcarreoDto,
   type AcarreoItemDto,
@@ -17,7 +18,10 @@ import { generarIdentificadorAleatorio } from '../utils/codigo-generator';
 export class AcarreoService {
   private readonly logger = new Logger(AcarreoService.name);
 
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private programacionService: ProgramacionService,
+  ) {}
 
   // Función helper para capitalizar cada palabra
   private capitalizeWords(text: string | null): string | null {
@@ -130,6 +134,11 @@ export class AcarreoService {
 
       this.logger.log(
         `Inserción masiva completada en ${processingTime}ms: ${result.count} en programacion, ${result.countTecnica} en programacion_tecnica`,
+      );
+
+      // Indexar en el buscador y avisar a las pantallas (fire-and-forget)
+      void this.programacionService.notificarNuevos(
+        result.data.map((r) => r.identificador_unico),
       );
 
       return {
