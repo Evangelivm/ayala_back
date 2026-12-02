@@ -108,6 +108,7 @@ export type Ordenes_compraMinAggregateOutputType = {
   tipo_comprobante: string | null
   nro_rh: string | null
   url_comprobante_retencion: string | null
+  url_guia_remision_transportista: string | null
   nro_serie: string | null
   deleted_at: Date | null
   backend_logs: string | null
@@ -168,6 +169,7 @@ export type Ordenes_compraMaxAggregateOutputType = {
   tipo_comprobante: string | null
   nro_rh: string | null
   url_comprobante_retencion: string | null
+  url_guia_remision_transportista: string | null
   nro_serie: string | null
   deleted_at: Date | null
   backend_logs: string | null
@@ -228,6 +230,7 @@ export type Ordenes_compraCountAggregateOutputType = {
   tipo_comprobante: number
   nro_rh: number
   url_comprobante_retencion: number
+  url_guia_remision_transportista: number
   nro_serie: number
   deleted_at: number
   backend_logs: number
@@ -322,6 +325,7 @@ export type Ordenes_compraMinAggregateInputType = {
   tipo_comprobante?: true
   nro_rh?: true
   url_comprobante_retencion?: true
+  url_guia_remision_transportista?: true
   nro_serie?: true
   deleted_at?: true
   backend_logs?: true
@@ -382,6 +386,7 @@ export type Ordenes_compraMaxAggregateInputType = {
   tipo_comprobante?: true
   nro_rh?: true
   url_comprobante_retencion?: true
+  url_guia_remision_transportista?: true
   nro_serie?: true
   deleted_at?: true
   backend_logs?: true
@@ -442,6 +447,7 @@ export type Ordenes_compraCountAggregateInputType = {
   tipo_comprobante?: true
   nro_rh?: true
   url_comprobante_retencion?: true
+  url_guia_remision_transportista?: true
   nro_serie?: true
   deleted_at?: true
   backend_logs?: true
@@ -589,6 +595,7 @@ export type Ordenes_compraGroupByOutputType = {
   tipo_comprobante: string | null
   nro_rh: string | null
   url_comprobante_retencion: string | null
+  url_guia_remision_transportista: string | null
   nro_serie: string | null
   deleted_at: Date | null
   backend_logs: string | null
@@ -672,6 +679,7 @@ export type ordenes_compraWhereInput = {
   tipo_comprobante?: Prisma.StringNullableFilter<"ordenes_compra"> | string | null
   nro_rh?: Prisma.StringNullableFilter<"ordenes_compra"> | string | null
   url_comprobante_retencion?: Prisma.StringNullableFilter<"ordenes_compra"> | string | null
+  url_guia_remision_transportista?: Prisma.StringNullableFilter<"ordenes_compra"> | string | null
   nro_serie?: Prisma.StringNullableFilter<"ordenes_compra"> | string | null
   deleted_at?: Prisma.DateTimeNullableFilter<"ordenes_compra"> | Date | string | null
   backend_logs?: Prisma.StringNullableFilter<"ordenes_compra"> | string | null
@@ -737,6 +745,7 @@ export type ordenes_compraOrderByWithRelationInput = {
   tipo_comprobante?: Prisma.SortOrderInput | Prisma.SortOrder
   nro_rh?: Prisma.SortOrderInput | Prisma.SortOrder
   url_comprobante_retencion?: Prisma.SortOrderInput | Prisma.SortOrder
+  url_guia_remision_transportista?: Prisma.SortOrderInput | Prisma.SortOrder
   nro_serie?: Prisma.SortOrderInput | Prisma.SortOrder
   deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
   backend_logs?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -806,6 +815,7 @@ export type ordenes_compraWhereUniqueInput = Prisma.AtLeast<{
   tipo_comprobante?: Prisma.StringNullableFilter<"ordenes_compra"> | string | null
   nro_rh?: Prisma.StringNullableFilter<"ordenes_compra"> | string | null
   url_comprobante_retencion?: Prisma.StringNullableFilter<"ordenes_compra"> | string | null
+  url_guia_remision_transportista?: Prisma.StringNullableFilter<"ordenes_compra"> | string | null
   nro_serie?: Prisma.StringNullableFilter<"ordenes_compra"> | string | null
   deleted_at?: Prisma.DateTimeNullableFilter<"ordenes_compra"> | Date | string | null
   backend_logs?: Prisma.StringNullableFilter<"ordenes_compra"> | string | null
@@ -871,6 +881,7 @@ export type ordenes_compraOrderByWithAggregationInput = {
   tipo_comprobante?: Prisma.SortOrderInput | Prisma.SortOrder
   nro_rh?: Prisma.SortOrderInput | Prisma.SortOrder
   url_comprobante_retencion?: Prisma.SortOrderInput | Prisma.SortOrder
+  url_guia_remision_transportista?: Prisma.SortOrderInput | Prisma.SortOrder
   nro_serie?: Prisma.SortOrderInput | Prisma.SortOrder
   deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
   backend_logs?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -939,6 +950,7 @@ export type ordenes_compraScalarWhereWithAggregatesInput = {
   tipo_comprobante?: Prisma.StringNullableWithAggregatesFilter<"ordenes_compra"> | string | null
   nro_rh?: Prisma.StringNullableWithAggregatesFilter<"ordenes_compra"> | string | null
   url_comprobante_retencion?: Prisma.StringNullableWithAggregatesFilter<"ordenes_compra"> | string | null
+  url_guia_remision_transportista?: Prisma.StringNullableWithAggregatesFilter<"ordenes_compra"> | string | null
   nro_serie?: Prisma.StringNullableWithAggregatesFilter<"ordenes_compra"> | string | null
   deleted_at?: Prisma.DateTimeNullableWithAggregatesFilter<"ordenes_compra"> | Date | string | null
   backend_logs?: Prisma.StringNullableWithAggregatesFilter<"ordenes_compra"> | string | null
@@ -996,6 +1008,7 @@ export type ordenes_compraCreateInput = {
   tipo_comprobante?: string | null
   nro_rh?: string | null
   url_comprobante_retencion?: string | null
+  url_guia_remision_transportista?: string | null
   nro_serie?: string | null
   deleted_at?: Date | string | null
   backend_logs?: string | null
@@ -1061,6 +1074,7 @@ export type ordenes_compraUncheckedCreateInput = {
   tipo_comprobante?: string | null
   nro_rh?: string | null
   url_comprobante_retencion?: string | null
+  url_guia_remision_transportista?: string | null
   nro_serie?: string | null
   deleted_at?: Date | string | null
   backend_logs?: string | null
@@ -1121,6 +1135,7 @@ export type ordenes_compraUpdateInput = {
   tipo_comprobante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_rh?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url_comprobante_retencion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url_guia_remision_transportista?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   backend_logs?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1186,6 +1201,7 @@ export type ordenes_compraUncheckedUpdateInput = {
   tipo_comprobante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_rh?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url_comprobante_retencion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url_guia_remision_transportista?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   backend_logs?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1249,6 +1265,7 @@ export type ordenes_compraCreateManyInput = {
   tipo_comprobante?: string | null
   nro_rh?: string | null
   url_comprobante_retencion?: string | null
+  url_guia_remision_transportista?: string | null
   nro_serie?: string | null
   deleted_at?: Date | string | null
   backend_logs?: string | null
@@ -1306,6 +1323,7 @@ export type ordenes_compraUpdateManyMutationInput = {
   tipo_comprobante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_rh?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url_comprobante_retencion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url_guia_remision_transportista?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   backend_logs?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1366,6 +1384,7 @@ export type ordenes_compraUncheckedUpdateManyInput = {
   tipo_comprobante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_rh?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url_comprobante_retencion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url_guia_remision_transportista?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   backend_logs?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1437,6 +1456,7 @@ export type ordenes_compraCountOrderByAggregateInput = {
   tipo_comprobante?: Prisma.SortOrder
   nro_rh?: Prisma.SortOrder
   url_comprobante_retencion?: Prisma.SortOrder
+  url_guia_remision_transportista?: Prisma.SortOrder
   nro_serie?: Prisma.SortOrder
   deleted_at?: Prisma.SortOrder
   backend_logs?: Prisma.SortOrder
@@ -1513,6 +1533,7 @@ export type ordenes_compraMaxOrderByAggregateInput = {
   tipo_comprobante?: Prisma.SortOrder
   nro_rh?: Prisma.SortOrder
   url_comprobante_retencion?: Prisma.SortOrder
+  url_guia_remision_transportista?: Prisma.SortOrder
   nro_serie?: Prisma.SortOrder
   deleted_at?: Prisma.SortOrder
   backend_logs?: Prisma.SortOrder
@@ -1573,6 +1594,7 @@ export type ordenes_compraMinOrderByAggregateInput = {
   tipo_comprobante?: Prisma.SortOrder
   nro_rh?: Prisma.SortOrder
   url_comprobante_retencion?: Prisma.SortOrder
+  url_guia_remision_transportista?: Prisma.SortOrder
   nro_serie?: Prisma.SortOrder
   deleted_at?: Prisma.SortOrder
   backend_logs?: Prisma.SortOrder
@@ -1797,6 +1819,7 @@ export type ordenes_compraCreateWithoutDetalles_orden_compraInput = {
   tipo_comprobante?: string | null
   nro_rh?: string | null
   url_comprobante_retencion?: string | null
+  url_guia_remision_transportista?: string | null
   nro_serie?: string | null
   deleted_at?: Date | string | null
   backend_logs?: string | null
@@ -1861,6 +1884,7 @@ export type ordenes_compraUncheckedCreateWithoutDetalles_orden_compraInput = {
   tipo_comprobante?: string | null
   nro_rh?: string | null
   url_comprobante_retencion?: string | null
+  url_guia_remision_transportista?: string | null
   nro_serie?: string | null
   deleted_at?: Date | string | null
   backend_logs?: string | null
@@ -1936,6 +1960,7 @@ export type ordenes_compraUpdateWithoutDetalles_orden_compraInput = {
   tipo_comprobante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_rh?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url_comprobante_retencion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url_guia_remision_transportista?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   backend_logs?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2000,6 +2025,7 @@ export type ordenes_compraUncheckedUpdateWithoutDetalles_orden_compraInput = {
   tipo_comprobante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_rh?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url_comprobante_retencion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url_guia_remision_transportista?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   backend_logs?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2059,6 +2085,7 @@ export type ordenes_compraCreateWithoutProveedoresInput = {
   tipo_comprobante?: string | null
   nro_rh?: string | null
   url_comprobante_retencion?: string | null
+  url_guia_remision_transportista?: string | null
   nro_serie?: string | null
   deleted_at?: Date | string | null
   backend_logs?: string | null
@@ -2122,6 +2149,7 @@ export type ordenes_compraUncheckedCreateWithoutProveedoresInput = {
   tipo_comprobante?: string | null
   nro_rh?: string | null
   url_comprobante_retencion?: string | null
+  url_guia_remision_transportista?: string | null
   nro_serie?: string | null
   deleted_at?: Date | string | null
   backend_logs?: string | null
@@ -2214,6 +2242,7 @@ export type ordenes_compraScalarWhereInput = {
   tipo_comprobante?: Prisma.StringNullableFilter<"ordenes_compra"> | string | null
   nro_rh?: Prisma.StringNullableFilter<"ordenes_compra"> | string | null
   url_comprobante_retencion?: Prisma.StringNullableFilter<"ordenes_compra"> | string | null
+  url_guia_remision_transportista?: Prisma.StringNullableFilter<"ordenes_compra"> | string | null
   nro_serie?: Prisma.StringNullableFilter<"ordenes_compra"> | string | null
   deleted_at?: Prisma.DateTimeNullableFilter<"ordenes_compra"> | Date | string | null
   backend_logs?: Prisma.StringNullableFilter<"ordenes_compra"> | string | null
@@ -2271,6 +2300,7 @@ export type ordenes_compraCreateWithoutRecepciones_compraInput = {
   tipo_comprobante?: string | null
   nro_rh?: string | null
   url_comprobante_retencion?: string | null
+  url_guia_remision_transportista?: string | null
   nro_serie?: string | null
   deleted_at?: Date | string | null
   backend_logs?: string | null
@@ -2335,6 +2365,7 @@ export type ordenes_compraUncheckedCreateWithoutRecepciones_compraInput = {
   tipo_comprobante?: string | null
   nro_rh?: string | null
   url_comprobante_retencion?: string | null
+  url_guia_remision_transportista?: string | null
   nro_serie?: string | null
   deleted_at?: Date | string | null
   backend_logs?: string | null
@@ -2410,6 +2441,7 @@ export type ordenes_compraUpdateWithoutRecepciones_compraInput = {
   tipo_comprobante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_rh?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url_comprobante_retencion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url_guia_remision_transportista?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   backend_logs?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2474,6 +2506,7 @@ export type ordenes_compraUncheckedUpdateWithoutRecepciones_compraInput = {
   tipo_comprobante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_rh?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url_comprobante_retencion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url_guia_remision_transportista?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   backend_logs?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2533,6 +2566,7 @@ export type ordenes_compraCreateWithoutUsuariosInput = {
   tipo_comprobante?: string | null
   nro_rh?: string | null
   url_comprobante_retencion?: string | null
+  url_guia_remision_transportista?: string | null
   nro_serie?: string | null
   deleted_at?: Date | string | null
   backend_logs?: string | null
@@ -2596,6 +2630,7 @@ export type ordenes_compraUncheckedCreateWithoutUsuariosInput = {
   tipo_comprobante?: string | null
   nro_rh?: string | null
   url_comprobante_retencion?: string | null
+  url_guia_remision_transportista?: string | null
   nro_serie?: string | null
   deleted_at?: Date | string | null
   backend_logs?: string | null
@@ -2682,6 +2717,7 @@ export type ordenes_compraCreateWithoutMultifactura_detalleInput = {
   tipo_comprobante?: string | null
   nro_rh?: string | null
   url_comprobante_retencion?: string | null
+  url_guia_remision_transportista?: string | null
   nro_serie?: string | null
   deleted_at?: Date | string | null
   backend_logs?: string | null
@@ -2746,6 +2782,7 @@ export type ordenes_compraUncheckedCreateWithoutMultifactura_detalleInput = {
   tipo_comprobante?: string | null
   nro_rh?: string | null
   url_comprobante_retencion?: string | null
+  url_guia_remision_transportista?: string | null
   nro_serie?: string | null
   deleted_at?: Date | string | null
   backend_logs?: string | null
@@ -2821,6 +2858,7 @@ export type ordenes_compraUpdateWithoutMultifactura_detalleInput = {
   tipo_comprobante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_rh?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url_comprobante_retencion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url_guia_remision_transportista?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   backend_logs?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2885,6 +2923,7 @@ export type ordenes_compraUncheckedUpdateWithoutMultifactura_detalleInput = {
   tipo_comprobante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_rh?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url_comprobante_retencion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url_guia_remision_transportista?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   backend_logs?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2946,6 +2985,7 @@ export type ordenes_compraCreateManyProveedoresInput = {
   tipo_comprobante?: string | null
   nro_rh?: string | null
   url_comprobante_retencion?: string | null
+  url_guia_remision_transportista?: string | null
   nro_serie?: string | null
   deleted_at?: Date | string | null
   backend_logs?: string | null
@@ -3003,6 +3043,7 @@ export type ordenes_compraUpdateWithoutProveedoresInput = {
   tipo_comprobante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_rh?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url_comprobante_retencion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url_guia_remision_transportista?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   backend_logs?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3066,6 +3107,7 @@ export type ordenes_compraUncheckedUpdateWithoutProveedoresInput = {
   tipo_comprobante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_rh?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url_comprobante_retencion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url_guia_remision_transportista?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   backend_logs?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3128,6 +3170,7 @@ export type ordenes_compraUncheckedUpdateManyWithoutProveedoresInput = {
   tipo_comprobante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_rh?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url_comprobante_retencion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url_guia_remision_transportista?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   backend_logs?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3187,6 +3230,7 @@ export type ordenes_compraCreateManyUsuariosInput = {
   tipo_comprobante?: string | null
   nro_rh?: string | null
   url_comprobante_retencion?: string | null
+  url_guia_remision_transportista?: string | null
   nro_serie?: string | null
   deleted_at?: Date | string | null
   backend_logs?: string | null
@@ -3244,6 +3288,7 @@ export type ordenes_compraUpdateWithoutUsuariosInput = {
   tipo_comprobante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_rh?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url_comprobante_retencion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url_guia_remision_transportista?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   backend_logs?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3307,6 +3352,7 @@ export type ordenes_compraUncheckedUpdateWithoutUsuariosInput = {
   tipo_comprobante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_rh?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url_comprobante_retencion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url_guia_remision_transportista?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   backend_logs?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3369,6 +3415,7 @@ export type ordenes_compraUncheckedUpdateManyWithoutUsuariosInput = {
   tipo_comprobante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_rh?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url_comprobante_retencion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url_guia_remision_transportista?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nro_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   backend_logs?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3478,6 +3525,7 @@ export type ordenes_compraSelect<ExtArgs extends runtime.Types.Extensions.Intern
   tipo_comprobante?: boolean
   nro_rh?: boolean
   url_comprobante_retencion?: boolean
+  url_guia_remision_transportista?: boolean
   nro_serie?: boolean
   deleted_at?: boolean
   backend_logs?: boolean
@@ -3546,6 +3594,7 @@ export type ordenes_compraSelectScalar = {
   tipo_comprobante?: boolean
   nro_rh?: boolean
   url_comprobante_retencion?: boolean
+  url_guia_remision_transportista?: boolean
   nro_serie?: boolean
   deleted_at?: boolean
   backend_logs?: boolean
@@ -3556,7 +3605,7 @@ export type ordenes_compraSelectScalar = {
   firma_genera?: boolean
 }
 
-export type ordenes_compraOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_orden_compra" | "numero_orden" | "id_proveedor" | "fecha_orden" | "fecha_entrega_prevista" | "subtotal" | "igv" | "total" | "estado" | "observaciones" | "fecha_registro" | "registrado_por" | "tiene_anticipo" | "procede_pago" | "fecha_procede_pago" | "auto_administrador" | "fecha_auto_administrador" | "auto_contabilidad" | "fecha_auto_contabilidad" | "jefe_proyecto" | "fecha_jefe_proyecto" | "has_anticipo" | "direccion" | "centro_costo_nivel1" | "centro_costo_nivel2" | "centro_costo_nivel3" | "condicion" | "moneda" | "tipo_cambio" | "hora_firma" | "usuario_firma" | "estado_firma" | "ruta_pdf" | "retencion" | "porcentaje_valor_retencion" | "valor_retencion" | "detraccion" | "porcentaje_valor_detraccion" | "valor_detraccion" | "tipo_detraccion" | "id_camion" | "almacen_central" | "url" | "url_cotizacion" | "url_factura" | "nro_factura" | "tipo_comprobante" | "nro_rh" | "url_comprobante_retencion" | "nro_serie" | "deleted_at" | "backend_logs" | "editado_por" | "fecha_edicion" | "formato_pdf_version" | "grupo_id" | "firma_genera", ExtArgs["result"]["ordenes_compra"]>
+export type ordenes_compraOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_orden_compra" | "numero_orden" | "id_proveedor" | "fecha_orden" | "fecha_entrega_prevista" | "subtotal" | "igv" | "total" | "estado" | "observaciones" | "fecha_registro" | "registrado_por" | "tiene_anticipo" | "procede_pago" | "fecha_procede_pago" | "auto_administrador" | "fecha_auto_administrador" | "auto_contabilidad" | "fecha_auto_contabilidad" | "jefe_proyecto" | "fecha_jefe_proyecto" | "has_anticipo" | "direccion" | "centro_costo_nivel1" | "centro_costo_nivel2" | "centro_costo_nivel3" | "condicion" | "moneda" | "tipo_cambio" | "hora_firma" | "usuario_firma" | "estado_firma" | "ruta_pdf" | "retencion" | "porcentaje_valor_retencion" | "valor_retencion" | "detraccion" | "porcentaje_valor_detraccion" | "valor_detraccion" | "tipo_detraccion" | "id_camion" | "almacen_central" | "url" | "url_cotizacion" | "url_factura" | "nro_factura" | "tipo_comprobante" | "nro_rh" | "url_comprobante_retencion" | "url_guia_remision_transportista" | "nro_serie" | "deleted_at" | "backend_logs" | "editado_por" | "fecha_edicion" | "formato_pdf_version" | "grupo_id" | "firma_genera", ExtArgs["result"]["ordenes_compra"]>
 export type ordenes_compraInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   detalles_orden_compra?: boolean | Prisma.ordenes_compra$detalles_orden_compraArgs<ExtArgs>
   multifactura_detalle?: boolean | Prisma.ordenes_compra$multifactura_detalleArgs<ExtArgs>
@@ -3625,6 +3674,7 @@ export type $ordenes_compraPayload<ExtArgs extends runtime.Types.Extensions.Inte
     tipo_comprobante: string | null
     nro_rh: string | null
     url_comprobante_retencion: string | null
+    url_guia_remision_transportista: string | null
     nro_serie: string | null
     deleted_at: Date | null
     backend_logs: string | null
@@ -4056,6 +4106,7 @@ export interface ordenes_compraFieldRefs {
   readonly tipo_comprobante: Prisma.FieldRef<"ordenes_compra", 'String'>
   readonly nro_rh: Prisma.FieldRef<"ordenes_compra", 'String'>
   readonly url_comprobante_retencion: Prisma.FieldRef<"ordenes_compra", 'String'>
+  readonly url_guia_remision_transportista: Prisma.FieldRef<"ordenes_compra", 'String'>
   readonly nro_serie: Prisma.FieldRef<"ordenes_compra", 'String'>
   readonly deleted_at: Prisma.FieldRef<"ordenes_compra", 'DateTime'>
   readonly backend_logs: Prisma.FieldRef<"ordenes_compra", 'String'>

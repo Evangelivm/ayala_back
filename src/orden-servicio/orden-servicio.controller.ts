@@ -831,6 +831,115 @@ export class OrdenServicioController {
     }
   }
 
+  @Patch(':id/remove-guia-remision-transportista')
+  @HttpCode(HttpStatus.OK)
+  async removeGuiaRemisionTransportista(@Param('id') id: string) {
+    try {
+      await this.ordenServicioService.removeDocumento(+id, 'guia_transportista');
+      return {
+        success: true,
+        message: 'Guía de remisión transportistas eliminada exitosamente',
+      };
+    } catch (error) {
+      console.error(
+        'Error eliminando guía de remisión transportistas de orden de servicio:',
+        error,
+      );
+      throw error;
+    }
+  }
+
+  @Post(':id/upload-guia-remision-transportista')
+  @HttpCode(HttpStatus.OK)
+  @UseInterceptors(FileInterceptor('file'))
+  async uploadGuiaRemisionTransportista(
+    @Param('id') id: string,
+    @UploadedFile() file: Express.Multer.File,
+  ) {
+    let uploadedFilePath: string | null = null;
+
+    try {
+      if (!file) {
+        throw new BadRequestException('No se ha proporcionado ningún archivo');
+      }
+
+      const allowedMimeTypes = [
+        'application/pdf',
+        'application/msword',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        'application/vnd.ms-excel',
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'image/jpeg',
+        'image/jpg',
+        'image/png',
+      ];
+      if (!allowedMimeTypes.includes(file.mimetype)) {
+        throw new BadRequestException(
+          'Tipo de archivo no permitido. Solo se aceptan PDF, Word, Excel e imágenes',
+        );
+      }
+
+      const maxSize = 30 * 1024 * 1024;
+      if (file.size > maxSize) {
+        const fileSizeMB = (file.size / 1024 / 1024).toFixed(2);
+        throw new BadRequestException(
+          `El archivo es demasiado grande. Tamaño actual: ${fileSizeMB} MB. Tamaño máximo permitido: 30 MB. ` +
+            `Por favor, comprime el archivo antes de subirlo.`,
+        );
+      }
+
+      const ordenData = await this.ordenServicioService.getOrdenData(+id);
+
+      // Nomenclatura: {numero_orden}-guia-remision-transportistas (+ sufijo numérico si se repite)
+      const result = await this.dropboxService.uploadOrdenFile(
+        file.buffer,
+        `${ordenData.numero_orden}-guia-remision-transportistas`,
+        ordenData.fecha_registro,
+        'ordenes-servicio',
+        file.originalname,
+      );
+      uploadedFilePath = result.filePath;
+
+      try {
+        await this.ordenServicioService.updateGuiaRemisionTransportistaUrl(
+          +id,
+          result.fileUrl,
+        );
+      } catch (dbError) {
+        // ROLLBACK: eliminar el archivo de Dropbox si falla guardar en BD
+        try {
+          await this.dropboxService.deleteFile(uploadedFilePath);
+        } catch (rollbackError) {
+          console.error(
+            '❌ Error durante rollback al eliminar guía de remisión transportistas:',
+            rollbackError,
+          );
+          throw new BadRequestException(
+            'Error crítico: La guía se subió a Dropbox pero no se pudo guardar en la base de datos, ' +
+              'y tampoco se pudo eliminar de Dropbox. Contacte al administrador. ' +
+              'Ruta del archivo: ' +
+              uploadedFilePath,
+          );
+        }
+        throw new BadRequestException(
+          'La guía se subió a Dropbox pero no se pudo guardar la URL en la base de datos. ' +
+            'El archivo fue eliminado automáticamente. Por favor, intente nuevamente.',
+        );
+      }
+
+      return {
+        ...result,
+        message: `Guía de remisión transportistas subida exitosamente como: ${result.fileName || 'archivo'}`,
+      };
+    } catch (error) {
+      console.error(
+        'Error al subir guía de remisión transportistas (orden de servicio):',
+        error,
+      );
+      throw error;
+    }
+  }
+
   @Post(':id/upload-comprobante-retencion')
   @HttpCode(HttpStatus.OK)
   @UseInterceptors(FileInterceptor('file'))

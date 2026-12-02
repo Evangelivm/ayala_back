@@ -2412,7 +2412,12 @@ export class OrdenServicioService {
 
   async removeDocumento(
     id: number,
-    tipo: 'operacion' | 'cotizacion' | 'factura' | 'retencion',
+    tipo:
+      | 'operacion'
+      | 'cotizacion'
+      | 'factura'
+      | 'retencion'
+      | 'guia_transportista',
   ): Promise<void> {
     try {
       const orden = await this.prismaThird.ordenes_servicio.findUnique({
@@ -2452,6 +2457,11 @@ export class OrdenServicioService {
         await this.prismaThird.ordenes_servicio.update({
           where: { id_orden_servicio: id },
           data: { url_comprobante_retencion: null, ...bajarEstado },
+        });      } else if (tipo === 'guia_transportista') {
+        // Documento complementario: no baja el estado de la orden
+        await this.prismaThird.ordenes_servicio.update({
+          where: { id_orden_servicio: id },
+          data: { url_guia_remision_transportista: null },
         });
       }
 
@@ -3088,6 +3098,38 @@ export class OrdenServicioService {
       );
       throw new BadRequestException(
         `Error al actualizar URL de cotización de la orden de servicio: ${error.message}`,
+      );
+    }
+  }
+
+  /**
+   * Actualiza la URL de la guía de remisión transportistas de una orden de servicio.
+   * No afecta el estado COMPLETADA: es un documento complementario.
+   * @param id - ID de la orden de servicio
+   * @param url - URL del archivo en Dropbox
+   */
+  async updateGuiaRemisionTransportistaUrl(
+    id: number,
+    url: string,
+  ): Promise<void> {
+    try {
+      await this.prismaThird.ordenes_servicio.update({
+        where: { id_orden_servicio: id },
+        data: { url_guia_remision_transportista: url },
+      });
+
+      if (this.searchService) {
+        this.searchService.reindexOne('ordenes_servicio', id);
+      }
+
+      this.websocketGateway.emitOrdenServicioUpdate();
+    } catch (error) {
+      console.error(
+        'Error al actualizar URL de guía de remisión transportistas:',
+        error,
+      );
+      throw new BadRequestException(
+        `Error al actualizar URL de guía de remisión transportistas: ${error.message}`,
       );
     }
   }
