@@ -29,7 +29,7 @@ export type AggregateDetalles_orden_servicio = {
 export type Detalles_orden_servicioAvgAggregateOutputType = {
   id_detalle: number | null
   id_orden_servicio: number | null
-  cantidad_solicitada: number | null
+  cantidad_solicitada: runtime.Decimal | null
   cantidad_recibida: number | null
   precio_unitario: runtime.Decimal | null
   subtotal: runtime.Decimal | null
@@ -40,7 +40,7 @@ export type Detalles_orden_servicioAvgAggregateOutputType = {
 export type Detalles_orden_servicioSumAggregateOutputType = {
   id_detalle: number | null
   id_orden_servicio: number | null
-  cantidad_solicitada: number | null
+  cantidad_solicitada: runtime.Decimal | null
   cantidad_recibida: number | null
   precio_unitario: runtime.Decimal | null
   subtotal: runtime.Decimal | null
@@ -53,7 +53,7 @@ export type Detalles_orden_servicioMinAggregateOutputType = {
   id_orden_servicio: number | null
   codigo_item: string | null
   descripcion_item: string | null
-  cantidad_solicitada: number | null
+  cantidad_solicitada: runtime.Decimal | null
   cantidad_recibida: number | null
   precio_unitario: runtime.Decimal | null
   subtotal: runtime.Decimal | null
@@ -67,7 +67,7 @@ export type Detalles_orden_servicioMaxAggregateOutputType = {
   id_orden_servicio: number | null
   codigo_item: string | null
   descripcion_item: string | null
-  cantidad_solicitada: number | null
+  cantidad_solicitada: runtime.Decimal | null
   cantidad_recibida: number | null
   precio_unitario: runtime.Decimal | null
   subtotal: runtime.Decimal | null
@@ -248,7 +248,7 @@ export type Detalles_orden_servicioGroupByOutputType = {
   id_orden_servicio: number
   codigo_item: string
   descripcion_item: string
-  cantidad_solicitada: number
+  cantidad_solicitada: runtime.Decimal
   cantidad_recibida: number | null
   precio_unitario: runtime.Decimal
   subtotal: runtime.Decimal
@@ -285,7 +285,7 @@ export type detalles_orden_servicioWhereInput = {
   id_orden_servicio?: Prisma.IntFilter<"detalles_orden_servicio"> | number
   codigo_item?: Prisma.StringFilter<"detalles_orden_servicio"> | string
   descripcion_item?: Prisma.StringFilter<"detalles_orden_servicio"> | string
-  cantidad_solicitada?: Prisma.IntFilter<"detalles_orden_servicio"> | number
+  cantidad_solicitada?: Prisma.DecimalFilter<"detalles_orden_servicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   cantidad_recibida?: Prisma.IntNullableFilter<"detalles_orden_servicio"> | number | null
   precio_unitario?: Prisma.DecimalFilter<"detalles_orden_servicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFilter<"detalles_orden_servicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -321,7 +321,7 @@ export type detalles_orden_servicioWhereUniqueInput = Prisma.AtLeast<{
   id_orden_servicio?: Prisma.IntFilter<"detalles_orden_servicio"> | number
   codigo_item?: Prisma.StringFilter<"detalles_orden_servicio"> | string
   descripcion_item?: Prisma.StringFilter<"detalles_orden_servicio"> | string
-  cantidad_solicitada?: Prisma.IntFilter<"detalles_orden_servicio"> | number
+  cantidad_solicitada?: Prisma.DecimalFilter<"detalles_orden_servicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   cantidad_recibida?: Prisma.IntNullableFilter<"detalles_orden_servicio"> | number | null
   precio_unitario?: Prisma.DecimalFilter<"detalles_orden_servicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFilter<"detalles_orden_servicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -359,7 +359,7 @@ export type detalles_orden_servicioScalarWhereWithAggregatesInput = {
   id_orden_servicio?: Prisma.IntWithAggregatesFilter<"detalles_orden_servicio"> | number
   codigo_item?: Prisma.StringWithAggregatesFilter<"detalles_orden_servicio"> | string
   descripcion_item?: Prisma.StringWithAggregatesFilter<"detalles_orden_servicio"> | string
-  cantidad_solicitada?: Prisma.IntWithAggregatesFilter<"detalles_orden_servicio"> | number
+  cantidad_solicitada?: Prisma.DecimalWithAggregatesFilter<"detalles_orden_servicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   cantidad_recibida?: Prisma.IntNullableWithAggregatesFilter<"detalles_orden_servicio"> | number | null
   precio_unitario?: Prisma.DecimalWithAggregatesFilter<"detalles_orden_servicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalWithAggregatesFilter<"detalles_orden_servicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -370,7 +370,7 @@ export type detalles_orden_servicioScalarWhereWithAggregatesInput = {
 
 export type detalles_orden_servicioCreateInput = {
   descripcion_item: string
-  cantidad_solicitada: number
+  cantidad_solicitada: runtime.Decimal | runtime.DecimalJsLike | number | string
   cantidad_recibida?: number | null
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -386,7 +386,7 @@ export type detalles_orden_servicioUncheckedCreateInput = {
   id_orden_servicio: number
   codigo_item: string
   descripcion_item: string
-  cantidad_solicitada: number
+  cantidad_solicitada: runtime.Decimal | runtime.DecimalJsLike | number | string
   cantidad_recibida?: number | null
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -397,7 +397,7 @@ export type detalles_orden_servicioUncheckedCreateInput = {
 
 export type detalles_orden_servicioUpdateInput = {
   descripcion_item?: Prisma.StringFieldUpdateOperationsInput | string
-  cantidad_solicitada?: Prisma.IntFieldUpdateOperationsInput | number
+  cantidad_solicitada?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   cantidad_recibida?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -413,7 +413,7 @@ export type detalles_orden_servicioUncheckedUpdateInput = {
   id_orden_servicio?: Prisma.IntFieldUpdateOperationsInput | number
   codigo_item?: Prisma.StringFieldUpdateOperationsInput | string
   descripcion_item?: Prisma.StringFieldUpdateOperationsInput | string
-  cantidad_solicitada?: Prisma.IntFieldUpdateOperationsInput | number
+  cantidad_solicitada?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   cantidad_recibida?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -427,7 +427,7 @@ export type detalles_orden_servicioCreateManyInput = {
   id_orden_servicio: number
   codigo_item: string
   descripcion_item: string
-  cantidad_solicitada: number
+  cantidad_solicitada: runtime.Decimal | runtime.DecimalJsLike | number | string
   cantidad_recibida?: number | null
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -438,7 +438,7 @@ export type detalles_orden_servicioCreateManyInput = {
 
 export type detalles_orden_servicioUpdateManyMutationInput = {
   descripcion_item?: Prisma.StringFieldUpdateOperationsInput | string
-  cantidad_solicitada?: Prisma.IntFieldUpdateOperationsInput | number
+  cantidad_solicitada?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   cantidad_recibida?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -452,7 +452,7 @@ export type detalles_orden_servicioUncheckedUpdateManyInput = {
   id_orden_servicio?: Prisma.IntFieldUpdateOperationsInput | number
   codigo_item?: Prisma.StringFieldUpdateOperationsInput | string
   descripcion_item?: Prisma.StringFieldUpdateOperationsInput | string
-  cantidad_solicitada?: Prisma.IntFieldUpdateOperationsInput | number
+  cantidad_solicitada?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   cantidad_recibida?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -627,7 +627,7 @@ export type detalles_orden_servicioUncheckedUpdateManyWithoutOrdenes_compraNeste
 
 export type detalles_orden_servicioCreateWithoutListado_items_2025Input = {
   descripcion_item: string
-  cantidad_solicitada: number
+  cantidad_solicitada: runtime.Decimal | runtime.DecimalJsLike | number | string
   cantidad_recibida?: number | null
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -641,7 +641,7 @@ export type detalles_orden_servicioUncheckedCreateWithoutListado_items_2025Input
   id_detalle?: number
   id_orden_servicio: number
   descripcion_item: string
-  cantidad_solicitada: number
+  cantidad_solicitada: runtime.Decimal | runtime.DecimalJsLike | number | string
   cantidad_recibida?: number | null
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -684,7 +684,7 @@ export type detalles_orden_servicioScalarWhereInput = {
   id_orden_servicio?: Prisma.IntFilter<"detalles_orden_servicio"> | number
   codigo_item?: Prisma.StringFilter<"detalles_orden_servicio"> | string
   descripcion_item?: Prisma.StringFilter<"detalles_orden_servicio"> | string
-  cantidad_solicitada?: Prisma.IntFilter<"detalles_orden_servicio"> | number
+  cantidad_solicitada?: Prisma.DecimalFilter<"detalles_orden_servicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   cantidad_recibida?: Prisma.IntNullableFilter<"detalles_orden_servicio"> | number | null
   precio_unitario?: Prisma.DecimalFilter<"detalles_orden_servicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFilter<"detalles_orden_servicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -695,7 +695,7 @@ export type detalles_orden_servicioScalarWhereInput = {
 
 export type detalles_orden_servicioCreateWithoutOrdenes_compraInput = {
   descripcion_item: string
-  cantidad_solicitada: number
+  cantidad_solicitada: runtime.Decimal | runtime.DecimalJsLike | number | string
   cantidad_recibida?: number | null
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -709,7 +709,7 @@ export type detalles_orden_servicioUncheckedCreateWithoutOrdenes_compraInput = {
   id_detalle?: number
   codigo_item: string
   descripcion_item: string
-  cantidad_solicitada: number
+  cantidad_solicitada: runtime.Decimal | runtime.DecimalJsLike | number | string
   cantidad_recibida?: number | null
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -748,7 +748,7 @@ export type detalles_orden_servicioCreateManyListado_items_2025Input = {
   id_detalle?: number
   id_orden_servicio: number
   descripcion_item: string
-  cantidad_solicitada: number
+  cantidad_solicitada: runtime.Decimal | runtime.DecimalJsLike | number | string
   cantidad_recibida?: number | null
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -759,7 +759,7 @@ export type detalles_orden_servicioCreateManyListado_items_2025Input = {
 
 export type detalles_orden_servicioUpdateWithoutListado_items_2025Input = {
   descripcion_item?: Prisma.StringFieldUpdateOperationsInput | string
-  cantidad_solicitada?: Prisma.IntFieldUpdateOperationsInput | number
+  cantidad_solicitada?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   cantidad_recibida?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -773,7 +773,7 @@ export type detalles_orden_servicioUncheckedUpdateWithoutListado_items_2025Input
   id_detalle?: Prisma.IntFieldUpdateOperationsInput | number
   id_orden_servicio?: Prisma.IntFieldUpdateOperationsInput | number
   descripcion_item?: Prisma.StringFieldUpdateOperationsInput | string
-  cantidad_solicitada?: Prisma.IntFieldUpdateOperationsInput | number
+  cantidad_solicitada?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   cantidad_recibida?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -786,7 +786,7 @@ export type detalles_orden_servicioUncheckedUpdateManyWithoutListado_items_2025I
   id_detalle?: Prisma.IntFieldUpdateOperationsInput | number
   id_orden_servicio?: Prisma.IntFieldUpdateOperationsInput | number
   descripcion_item?: Prisma.StringFieldUpdateOperationsInput | string
-  cantidad_solicitada?: Prisma.IntFieldUpdateOperationsInput | number
+  cantidad_solicitada?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   cantidad_recibida?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -799,7 +799,7 @@ export type detalles_orden_servicioCreateManyOrdenes_compraInput = {
   id_detalle?: number
   codigo_item: string
   descripcion_item: string
-  cantidad_solicitada: number
+  cantidad_solicitada: runtime.Decimal | runtime.DecimalJsLike | number | string
   cantidad_recibida?: number | null
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -810,7 +810,7 @@ export type detalles_orden_servicioCreateManyOrdenes_compraInput = {
 
 export type detalles_orden_servicioUpdateWithoutOrdenes_compraInput = {
   descripcion_item?: Prisma.StringFieldUpdateOperationsInput | string
-  cantidad_solicitada?: Prisma.IntFieldUpdateOperationsInput | number
+  cantidad_solicitada?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   cantidad_recibida?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -824,7 +824,7 @@ export type detalles_orden_servicioUncheckedUpdateWithoutOrdenes_compraInput = {
   id_detalle?: Prisma.IntFieldUpdateOperationsInput | number
   codigo_item?: Prisma.StringFieldUpdateOperationsInput | string
   descripcion_item?: Prisma.StringFieldUpdateOperationsInput | string
-  cantidad_solicitada?: Prisma.IntFieldUpdateOperationsInput | number
+  cantidad_solicitada?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   cantidad_recibida?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -837,7 +837,7 @@ export type detalles_orden_servicioUncheckedUpdateManyWithoutOrdenes_compraInput
   id_detalle?: Prisma.IntFieldUpdateOperationsInput | number
   codigo_item?: Prisma.StringFieldUpdateOperationsInput | string
   descripcion_item?: Prisma.StringFieldUpdateOperationsInput | string
-  cantidad_solicitada?: Prisma.IntFieldUpdateOperationsInput | number
+  cantidad_solicitada?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   cantidad_recibida?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -897,7 +897,7 @@ export type $detalles_orden_servicioPayload<ExtArgs extends runtime.Types.Extens
     id_orden_servicio: number
     codigo_item: string
     descripcion_item: string
-    cantidad_solicitada: number
+    cantidad_solicitada: runtime.Decimal
     cantidad_recibida: number | null
     precio_unitario: runtime.Decimal
     subtotal: runtime.Decimal
@@ -1279,7 +1279,7 @@ export interface detalles_orden_servicioFieldRefs {
   readonly id_orden_servicio: Prisma.FieldRef<"detalles_orden_servicio", 'Int'>
   readonly codigo_item: Prisma.FieldRef<"detalles_orden_servicio", 'String'>
   readonly descripcion_item: Prisma.FieldRef<"detalles_orden_servicio", 'String'>
-  readonly cantidad_solicitada: Prisma.FieldRef<"detalles_orden_servicio", 'Int'>
+  readonly cantidad_solicitada: Prisma.FieldRef<"detalles_orden_servicio", 'Decimal'>
   readonly cantidad_recibida: Prisma.FieldRef<"detalles_orden_servicio", 'Int'>
   readonly precio_unitario: Prisma.FieldRef<"detalles_orden_servicio", 'Decimal'>
   readonly subtotal: Prisma.FieldRef<"detalles_orden_servicio", 'Decimal'>
