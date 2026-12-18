@@ -215,11 +215,11 @@ export class GrePollingService implements OnModuleInit, OnModuleDestroy {
           sunat_description,
         } = result.data;
 
-        // Solo es rechazo si SUNAT devuelve un código distinto de 0.
+        // Solo es rechazo con un código distinto de 0 (aceptada) y 98 (en proceso).
         // "aceptada: false" sin código significa que aún no ha respondido.
         const codigo = String(result.data.sunat_responsecode ?? '').trim();
 
-        if (aceptada_por_sunat !== true && codigo !== '' && codigo !== '0') {
+        if (aceptada_por_sunat !== true && !['', '0', '98'].includes(codigo)) {
           this.logger.warn(
             `Registro ${recordId}: Guía rechazada por SUNAT (código: ${codigo}, descripción: ${sunat_description})`,
           );
