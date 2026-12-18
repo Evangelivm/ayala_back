@@ -205,16 +205,20 @@ export class GreExtendidoPollingService
           sunat_description,
         } = result.data;
 
-        if (aceptada_por_sunat !== true || sunat_description !== 'ACEPTADA') {
+        // Solo es rechazo si SUNAT devuelve un código distinto de 0.
+        // "aceptada: false" sin código significa que aún no ha respondido.
+        const codigo = String(result.data.sunat_responsecode ?? '').trim();
+
+        if (aceptada_por_sunat !== true && codigo !== '' && codigo !== '0') {
           this.logger.warn(
-            `Registro extendido ${recordId}: Guía NO aceptada por SUNAT (aceptada: ${aceptada_por_sunat}, descripción: ${sunat_description})`,
+            `Registro extendido ${recordId}: Guía rechazada por SUNAT (código: ${codigo}, descripción: ${sunat_description})`,
           );
 
           await this.greExtendidoProducer.sendResponse(
             task.messageId,
             recordId,
             {
-              error: `Guía rechazada por SUNAT: ${sunat_description}`,
+              error: `Guía rechazada por SUNAT (código ${codigo}): ${sunat_description}`,
               sunat_response: result.data,
             },
             'error',
@@ -224,7 +228,11 @@ export class GreExtendidoPollingService
           return;
         }
 
-        if (
+        if (aceptada_por_sunat !== true) {
+          this.logger.debug(
+            `Registro extendido ${recordId}: SUNAT aún no responde (error SOAP: ${result.data.sunat_soap_error || 'ninguno'})`,
+          );
+        } else if (
           this.hasValidLinks(enlace_del_pdf, enlace_del_xml, enlace_del_cdr)
         ) {
           this.logger.log(

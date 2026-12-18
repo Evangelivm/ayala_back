@@ -553,11 +553,8 @@ export class GreController {
       }
 
       // 2.1. Validar estado de la guía
-      if (
-        !guia.estado_gre ||
-        guia.estado_gre === 'PENDIENTE' ||
-        guia.estado_gre === 'FALLADO'
-      ) {
+      // FALLADO se permite para recuperar guías que SUNAT sí aceptó
+      if (!guia.estado_gre || guia.estado_gre === 'PENDIENTE') {
         this.logger.log(
           `⚠️ Guía ${guia.serie}-${guia.numero} tiene estado: ${guia.estado_gre || 'NULL'}`,
         );
@@ -602,7 +599,12 @@ export class GreController {
         sunat_description,
       } = response.data;
 
-      if (!enlace_del_pdf || !enlace_del_xml || !enlace_del_cdr) {
+      if (
+        aceptada_por_sunat !== true ||
+        !enlace_del_pdf ||
+        !enlace_del_xml ||
+        !enlace_del_cdr
+      ) {
         this.logger.log(
           `⚠️ SUNAT aún no ha generado los archivos para ${guia.serie}-${guia.numero}`,
         );

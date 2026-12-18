@@ -215,17 +215,20 @@ export class GrePollingService implements OnModuleInit, OnModuleDestroy {
           sunat_description,
         } = result.data;
 
-        // Verificar que la guía fue aceptada por SUNAT
-        if (aceptada_por_sunat !== true || sunat_description !== 'ACEPTADA') {
+        // Solo es rechazo si SUNAT devuelve un código distinto de 0.
+        // "aceptada: false" sin código significa que aún no ha respondido.
+        const codigo = String(result.data.sunat_responsecode ?? '').trim();
+
+        if (aceptada_por_sunat !== true && codigo !== '' && codigo !== '0') {
           this.logger.warn(
-            `Registro ${recordId}: Guía NO aceptada por SUNAT (aceptada: ${aceptada_por_sunat}, descripción: ${sunat_description})`,
+            `Registro ${recordId}: Guía rechazada por SUNAT (código: ${codigo}, descripción: ${sunat_description})`,
           );
 
           await this.greProducer.sendResponse(
             task.messageId,
             recordId,
             {
-              error: `Guía rechazada por SUNAT: ${sunat_description}`,
+              error: `Guía rechazada por SUNAT (código ${codigo}): ${sunat_description}`,
               sunat_response: result.data,
             },
             'error',
@@ -235,8 +238,12 @@ export class GrePollingService implements OnModuleInit, OnModuleDestroy {
           return;
         }
 
-        // Verificar si tenemos todos los enlaces válidos (no null, no vacío)
-        if (
+        // Completar solo si fue aceptada y tiene todos los enlaces válidos
+        if (aceptada_por_sunat !== true) {
+          this.logger.debug(
+            `Registro ${recordId}: SUNAT aún no responde (error SOAP: ${result.data.sunat_soap_error || 'ninguno'})`,
+          );
+        } else if (
           this.hasValidLinks(enlace_del_pdf, enlace_del_xml, enlace_del_cdr)
         ) {
           this.logger.log(
