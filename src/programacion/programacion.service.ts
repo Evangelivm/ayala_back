@@ -19,6 +19,7 @@ import * as dayjs from 'dayjs';
 import * as utc from 'dayjs/plugin/utc';
 import * as timezone from 'dayjs/plugin/timezone';
 import * as ExcelJS from 'exceljs';
+import { escribirConReporte } from './excel-reporte';
 
 // Configurar plugins de dayjs
 dayjs.extend(utc as any);
@@ -1163,7 +1164,7 @@ export class ProgramacionService {
         proveedor: row.proveedor || '',
         conductor,
         proyecto: row.proyecto || '',
-        programacion: row.programacion || '',
+        programacion: row.programacion || null,
         hp: hora,
         estado: row.estado_programacion || '',
         m3: row.m3 != null ? Number(row.m3) : null,
@@ -1213,7 +1214,15 @@ export class ProgramacionService {
       }
     });
 
-    return wb.xlsx.writeBuffer() as unknown as Promise<Buffer>;
+    return escribirConReporte(
+      wb,
+      ws,
+      rows.map((row) => ({
+        programacion: row.programacion || null,
+        fecha: row.fecha ? new Date(row.fecha) : null,
+        m3: row.m3 != null ? Number(row.m3) : null,
+      })),
+    );
   }
 
   async exportarExcelMixto(filtros: {
