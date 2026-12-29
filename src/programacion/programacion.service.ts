@@ -1104,7 +1104,12 @@ export class ProgramacionService {
 
     ws.columns = [
       { header: 'ID', key: 'id', width: 8 },
-      { header: 'Fecha', key: 'fecha', width: 13 },
+      {
+        header: 'Fecha',
+        key: 'fecha',
+        width: 13,
+        style: { numFmt: 'dd/mm/yyyy' },
+      },
       { header: 'Unidad', key: 'unidad', width: 13 },
       { header: 'Proveedor', key: 'proveedor', width: 32 },
       { header: 'Apellidos y Nombres', key: 'conductor', width: 26 },
@@ -1136,7 +1141,9 @@ export class ProgramacionService {
     });
 
     rows.forEach((row, idx) => {
-      const fecha = row.fecha ? dayjs(row.fecha).format('DD/MM/YYYY') : '';
+      // Fecha como Date (no texto) para que Excel permita agrupar en tablas dinámicas.
+      // La columna es DATE y llega a medianoche UTC, que ExcelJS escribe tal cual.
+      const fecha = row.fecha ? new Date(row.fecha) : null;
       const hora = row.hora_partida
         ? dayjs(row.hora_partida).format('HH:mm')
         : '';
@@ -1159,7 +1166,7 @@ export class ProgramacionService {
         programacion: row.programacion || '',
         hp: hora,
         estado: row.estado_programacion || '',
-        m3: row.m3 != null ? row.m3.toString() : '',
+        m3: row.m3 != null ? Number(row.m3) : null,
         cant_viaje:
           row.cantidad_viaje != null ? Number(row.cantidad_viaje) : '',
         pdf: '',
