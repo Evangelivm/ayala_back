@@ -29,6 +29,7 @@ export type AggregateOrdenes_servicio = {
 export type Ordenes_servicioAvgAggregateOutputType = {
   id_orden_servicio: number | null
   id_proveedor: number | null
+  anio: number | null
   subtotal: runtime.Decimal | null
   igv: runtime.Decimal | null
   total: runtime.Decimal | null
@@ -45,6 +46,7 @@ export type Ordenes_servicioAvgAggregateOutputType = {
 export type Ordenes_servicioSumAggregateOutputType = {
   id_orden_servicio: number | null
   id_proveedor: number | null
+  anio: number | null
   subtotal: runtime.Decimal | null
   igv: runtime.Decimal | null
   total: runtime.Decimal | null
@@ -63,6 +65,7 @@ export type Ordenes_servicioMinAggregateOutputType = {
   numero_orden: string | null
   id_proveedor: number | null
   fecha_orden: Date | null
+  anio: number | null
   fecha_entrega_prevista: Date | null
   subtotal: runtime.Decimal | null
   igv: runtime.Decimal | null
@@ -124,6 +127,7 @@ export type Ordenes_servicioMaxAggregateOutputType = {
   numero_orden: string | null
   id_proveedor: number | null
   fecha_orden: Date | null
+  anio: number | null
   fecha_entrega_prevista: Date | null
   subtotal: runtime.Decimal | null
   igv: runtime.Decimal | null
@@ -185,6 +189,7 @@ export type Ordenes_servicioCountAggregateOutputType = {
   numero_orden: number
   id_proveedor: number
   fecha_orden: number
+  anio: number
   fecha_entrega_prevista: number
   subtotal: number
   igv: number
@@ -246,6 +251,7 @@ export type Ordenes_servicioCountAggregateOutputType = {
 export type Ordenes_servicioAvgAggregateInputType = {
   id_orden_servicio?: true
   id_proveedor?: true
+  anio?: true
   subtotal?: true
   igv?: true
   total?: true
@@ -262,6 +268,7 @@ export type Ordenes_servicioAvgAggregateInputType = {
 export type Ordenes_servicioSumAggregateInputType = {
   id_orden_servicio?: true
   id_proveedor?: true
+  anio?: true
   subtotal?: true
   igv?: true
   total?: true
@@ -280,6 +287,7 @@ export type Ordenes_servicioMinAggregateInputType = {
   numero_orden?: true
   id_proveedor?: true
   fecha_orden?: true
+  anio?: true
   fecha_entrega_prevista?: true
   subtotal?: true
   igv?: true
@@ -341,6 +349,7 @@ export type Ordenes_servicioMaxAggregateInputType = {
   numero_orden?: true
   id_proveedor?: true
   fecha_orden?: true
+  anio?: true
   fecha_entrega_prevista?: true
   subtotal?: true
   igv?: true
@@ -402,6 +411,7 @@ export type Ordenes_servicioCountAggregateInputType = {
   numero_orden?: true
   id_proveedor?: true
   fecha_orden?: true
+  anio?: true
   fecha_entrega_prevista?: true
   subtotal?: true
   igv?: true
@@ -550,6 +560,7 @@ export type Ordenes_servicioGroupByOutputType = {
   numero_orden: string
   id_proveedor: number
   fecha_orden: Date
+  anio: number | null
   fecha_entrega_prevista: Date | null
   subtotal: runtime.Decimal | null
   igv: runtime.Decimal | null
@@ -634,6 +645,7 @@ export type ordenes_servicioWhereInput = {
   numero_orden?: Prisma.StringFilter<"ordenes_servicio"> | string
   id_proveedor?: Prisma.IntFilter<"ordenes_servicio"> | number
   fecha_orden?: Prisma.DateTimeFilter<"ordenes_servicio"> | Date | string
+  anio?: Prisma.IntNullableFilter<"ordenes_servicio"> | number | null
   fecha_entrega_prevista?: Prisma.DateTimeNullableFilter<"ordenes_servicio"> | Date | string | null
   subtotal?: Prisma.DecimalNullableFilter<"ordenes_servicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: Prisma.DecimalNullableFilter<"ordenes_servicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -699,6 +711,7 @@ export type ordenes_servicioOrderByWithRelationInput = {
   numero_orden?: Prisma.SortOrder
   id_proveedor?: Prisma.SortOrder
   fecha_orden?: Prisma.SortOrder
+  anio?: Prisma.SortOrderInput | Prisma.SortOrder
   fecha_entrega_prevista?: Prisma.SortOrderInput | Prisma.SortOrder
   subtotal?: Prisma.SortOrderInput | Prisma.SortOrder
   igv?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -768,6 +781,7 @@ export type ordenes_servicioWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ordenes_servicioWhereInput | Prisma.ordenes_servicioWhereInput[]
   id_proveedor?: Prisma.IntFilter<"ordenes_servicio"> | number
   fecha_orden?: Prisma.DateTimeFilter<"ordenes_servicio"> | Date | string
+  anio?: Prisma.IntNullableFilter<"ordenes_servicio"> | number | null
   fecha_entrega_prevista?: Prisma.DateTimeNullableFilter<"ordenes_servicio"> | Date | string | null
   subtotal?: Prisma.DecimalNullableFilter<"ordenes_servicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: Prisma.DecimalNullableFilter<"ordenes_servicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -833,6 +847,7 @@ export type ordenes_servicioOrderByWithAggregationInput = {
   numero_orden?: Prisma.SortOrder
   id_proveedor?: Prisma.SortOrder
   fecha_orden?: Prisma.SortOrder
+  anio?: Prisma.SortOrderInput | Prisma.SortOrder
   fecha_entrega_prevista?: Prisma.SortOrderInput | Prisma.SortOrder
   subtotal?: Prisma.SortOrderInput | Prisma.SortOrder
   igv?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -902,6 +917,7 @@ export type ordenes_servicioScalarWhereWithAggregatesInput = {
   numero_orden?: Prisma.StringWithAggregatesFilter<"ordenes_servicio"> | string
   id_proveedor?: Prisma.IntWithAggregatesFilter<"ordenes_servicio"> | number
   fecha_orden?: Prisma.DateTimeWithAggregatesFilter<"ordenes_servicio"> | Date | string
+  anio?: Prisma.IntNullableWithAggregatesFilter<"ordenes_servicio"> | number | null
   fecha_entrega_prevista?: Prisma.DateTimeNullableWithAggregatesFilter<"ordenes_servicio"> | Date | string | null
   subtotal?: Prisma.DecimalNullableWithAggregatesFilter<"ordenes_servicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: Prisma.DecimalNullableWithAggregatesFilter<"ordenes_servicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -961,6 +977,7 @@ export type ordenes_servicioScalarWhereWithAggregatesInput = {
 export type ordenes_servicioCreateInput = {
   numero_orden: string
   fecha_orden: Date | string
+  anio?: number | null
   fecha_entrega_prevista?: Date | string | null
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1025,6 +1042,7 @@ export type ordenes_servicioUncheckedCreateInput = {
   numero_orden: string
   id_proveedor: number
   fecha_orden: Date | string
+  anio?: number | null
   fecha_entrega_prevista?: Date | string | null
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1086,6 +1104,7 @@ export type ordenes_servicioUncheckedCreateInput = {
 export type ordenes_servicioUpdateInput = {
   numero_orden?: Prisma.StringFieldUpdateOperationsInput | string
   fecha_orden?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  anio?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fecha_entrega_prevista?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1150,6 +1169,7 @@ export type ordenes_servicioUncheckedUpdateInput = {
   numero_orden?: Prisma.StringFieldUpdateOperationsInput | string
   id_proveedor?: Prisma.IntFieldUpdateOperationsInput | number
   fecha_orden?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  anio?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fecha_entrega_prevista?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1213,6 +1233,7 @@ export type ordenes_servicioCreateManyInput = {
   numero_orden: string
   id_proveedor: number
   fecha_orden: Date | string
+  anio?: number | null
   fecha_entrega_prevista?: Date | string | null
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1272,6 +1293,7 @@ export type ordenes_servicioCreateManyInput = {
 export type ordenes_servicioUpdateManyMutationInput = {
   numero_orden?: Prisma.StringFieldUpdateOperationsInput | string
   fecha_orden?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  anio?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fecha_entrega_prevista?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1332,6 +1354,7 @@ export type ordenes_servicioUncheckedUpdateManyInput = {
   numero_orden?: Prisma.StringFieldUpdateOperationsInput | string
   id_proveedor?: Prisma.IntFieldUpdateOperationsInput | number
   fecha_orden?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  anio?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fecha_entrega_prevista?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1409,6 +1432,7 @@ export type ordenes_servicioCountOrderByAggregateInput = {
   numero_orden?: Prisma.SortOrder
   id_proveedor?: Prisma.SortOrder
   fecha_orden?: Prisma.SortOrder
+  anio?: Prisma.SortOrder
   fecha_entrega_prevista?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   igv?: Prisma.SortOrder
@@ -1468,6 +1492,7 @@ export type ordenes_servicioCountOrderByAggregateInput = {
 export type ordenes_servicioAvgOrderByAggregateInput = {
   id_orden_servicio?: Prisma.SortOrder
   id_proveedor?: Prisma.SortOrder
+  anio?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   igv?: Prisma.SortOrder
   total?: Prisma.SortOrder
@@ -1486,6 +1511,7 @@ export type ordenes_servicioMaxOrderByAggregateInput = {
   numero_orden?: Prisma.SortOrder
   id_proveedor?: Prisma.SortOrder
   fecha_orden?: Prisma.SortOrder
+  anio?: Prisma.SortOrder
   fecha_entrega_prevista?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   igv?: Prisma.SortOrder
@@ -1547,6 +1573,7 @@ export type ordenes_servicioMinOrderByAggregateInput = {
   numero_orden?: Prisma.SortOrder
   id_proveedor?: Prisma.SortOrder
   fecha_orden?: Prisma.SortOrder
+  anio?: Prisma.SortOrder
   fecha_entrega_prevista?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   igv?: Prisma.SortOrder
@@ -1606,6 +1633,7 @@ export type ordenes_servicioMinOrderByAggregateInput = {
 export type ordenes_servicioSumOrderByAggregateInput = {
   id_orden_servicio?: Prisma.SortOrder
   id_proveedor?: Prisma.SortOrder
+  anio?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   igv?: Prisma.SortOrder
   total?: Prisma.SortOrder
@@ -1754,6 +1782,7 @@ export type ordenes_servicioUpdateOneWithoutMultifactura_detalleNestedInput = {
 export type ordenes_servicioCreateWithoutProveedoresInput = {
   numero_orden: string
   fecha_orden: Date | string
+  anio?: number | null
   fecha_entrega_prevista?: Date | string | null
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1816,6 +1845,7 @@ export type ordenes_servicioUncheckedCreateWithoutProveedoresInput = {
   id_orden_servicio?: number
   numero_orden: string
   fecha_orden: Date | string
+  anio?: number | null
   fecha_entrega_prevista?: Date | string | null
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1908,6 +1938,7 @@ export type ordenes_servicioScalarWhereInput = {
   numero_orden?: Prisma.StringFilter<"ordenes_servicio"> | string
   id_proveedor?: Prisma.IntFilter<"ordenes_servicio"> | number
   fecha_orden?: Prisma.DateTimeFilter<"ordenes_servicio"> | Date | string
+  anio?: Prisma.IntNullableFilter<"ordenes_servicio"> | number | null
   fecha_entrega_prevista?: Prisma.DateTimeNullableFilter<"ordenes_servicio"> | Date | string | null
   subtotal?: Prisma.DecimalNullableFilter<"ordenes_servicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: Prisma.DecimalNullableFilter<"ordenes_servicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1967,6 +1998,7 @@ export type ordenes_servicioScalarWhereInput = {
 export type ordenes_servicioCreateWithoutUsuariosInput = {
   numero_orden: string
   fecha_orden: Date | string
+  anio?: number | null
   fecha_entrega_prevista?: Date | string | null
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2030,6 +2062,7 @@ export type ordenes_servicioUncheckedCreateWithoutUsuariosInput = {
   numero_orden: string
   id_proveedor: number
   fecha_orden: Date | string
+  anio?: number | null
   fecha_entrega_prevista?: Date | string | null
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2116,6 +2149,7 @@ export type ordenes_servicioUpdateManyWithWhereWithoutUsuariosInput = {
 export type ordenes_servicioCreateWithoutDetalles_orden_servicioInput = {
   numero_orden: string
   fecha_orden: Date | string
+  anio?: number | null
   fecha_entrega_prevista?: Date | string | null
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2179,6 +2213,7 @@ export type ordenes_servicioUncheckedCreateWithoutDetalles_orden_servicioInput =
   numero_orden: string
   id_proveedor: number
   fecha_orden: Date | string
+  anio?: number | null
   fecha_entrega_prevista?: Date | string | null
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2255,6 +2290,7 @@ export type ordenes_servicioUpdateToOneWithWhereWithoutDetalles_orden_servicioIn
 export type ordenes_servicioUpdateWithoutDetalles_orden_servicioInput = {
   numero_orden?: Prisma.StringFieldUpdateOperationsInput | string
   fecha_orden?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  anio?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fecha_entrega_prevista?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2318,6 +2354,7 @@ export type ordenes_servicioUncheckedUpdateWithoutDetalles_orden_servicioInput =
   numero_orden?: Prisma.StringFieldUpdateOperationsInput | string
   id_proveedor?: Prisma.IntFieldUpdateOperationsInput | number
   fecha_orden?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  anio?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fecha_entrega_prevista?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2378,6 +2415,7 @@ export type ordenes_servicioUncheckedUpdateWithoutDetalles_orden_servicioInput =
 export type ordenes_servicioCreateWithoutMultifactura_detalleInput = {
   numero_orden: string
   fecha_orden: Date | string
+  anio?: number | null
   fecha_entrega_prevista?: Date | string | null
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2441,6 +2479,7 @@ export type ordenes_servicioUncheckedCreateWithoutMultifactura_detalleInput = {
   numero_orden: string
   id_proveedor: number
   fecha_orden: Date | string
+  anio?: number | null
   fecha_entrega_prevista?: Date | string | null
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2517,6 +2556,7 @@ export type ordenes_servicioUpdateToOneWithWhereWithoutMultifactura_detalleInput
 export type ordenes_servicioUpdateWithoutMultifactura_detalleInput = {
   numero_orden?: Prisma.StringFieldUpdateOperationsInput | string
   fecha_orden?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  anio?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fecha_entrega_prevista?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2580,6 +2620,7 @@ export type ordenes_servicioUncheckedUpdateWithoutMultifactura_detalleInput = {
   numero_orden?: Prisma.StringFieldUpdateOperationsInput | string
   id_proveedor?: Prisma.IntFieldUpdateOperationsInput | number
   fecha_orden?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  anio?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fecha_entrega_prevista?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2641,6 +2682,7 @@ export type ordenes_servicioCreateManyProveedoresInput = {
   id_orden_servicio?: number
   numero_orden: string
   fecha_orden: Date | string
+  anio?: number | null
   fecha_entrega_prevista?: Date | string | null
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2700,6 +2742,7 @@ export type ordenes_servicioCreateManyProveedoresInput = {
 export type ordenes_servicioUpdateWithoutProveedoresInput = {
   numero_orden?: Prisma.StringFieldUpdateOperationsInput | string
   fecha_orden?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  anio?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fecha_entrega_prevista?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2762,6 +2805,7 @@ export type ordenes_servicioUncheckedUpdateWithoutProveedoresInput = {
   id_orden_servicio?: Prisma.IntFieldUpdateOperationsInput | number
   numero_orden?: Prisma.StringFieldUpdateOperationsInput | string
   fecha_orden?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  anio?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fecha_entrega_prevista?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2824,6 +2868,7 @@ export type ordenes_servicioUncheckedUpdateManyWithoutProveedoresInput = {
   id_orden_servicio?: Prisma.IntFieldUpdateOperationsInput | number
   numero_orden?: Prisma.StringFieldUpdateOperationsInput | string
   fecha_orden?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  anio?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fecha_entrega_prevista?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2885,6 +2930,7 @@ export type ordenes_servicioCreateManyUsuariosInput = {
   numero_orden: string
   id_proveedor: number
   fecha_orden: Date | string
+  anio?: number | null
   fecha_entrega_prevista?: Date | string | null
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2943,6 +2989,7 @@ export type ordenes_servicioCreateManyUsuariosInput = {
 export type ordenes_servicioUpdateWithoutUsuariosInput = {
   numero_orden?: Prisma.StringFieldUpdateOperationsInput | string
   fecha_orden?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  anio?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fecha_entrega_prevista?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -3006,6 +3053,7 @@ export type ordenes_servicioUncheckedUpdateWithoutUsuariosInput = {
   numero_orden?: Prisma.StringFieldUpdateOperationsInput | string
   id_proveedor?: Prisma.IntFieldUpdateOperationsInput | number
   fecha_orden?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  anio?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fecha_entrega_prevista?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -3068,6 +3116,7 @@ export type ordenes_servicioUncheckedUpdateManyWithoutUsuariosInput = {
   numero_orden?: Prisma.StringFieldUpdateOperationsInput | string
   id_proveedor?: Prisma.IntFieldUpdateOperationsInput | number
   fecha_orden?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  anio?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fecha_entrega_prevista?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   igv?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -3168,6 +3217,7 @@ export type ordenes_servicioSelect<ExtArgs extends runtime.Types.Extensions.Inte
   numero_orden?: boolean
   id_proveedor?: boolean
   fecha_orden?: boolean
+  anio?: boolean
   fecha_entrega_prevista?: boolean
   subtotal?: boolean
   igv?: boolean
@@ -3236,6 +3286,7 @@ export type ordenes_servicioSelectScalar = {
   numero_orden?: boolean
   id_proveedor?: boolean
   fecha_orden?: boolean
+  anio?: boolean
   fecha_entrega_prevista?: boolean
   subtotal?: boolean
   igv?: boolean
@@ -3292,7 +3343,7 @@ export type ordenes_servicioSelectScalar = {
   firma_genera?: boolean
 }
 
-export type ordenes_servicioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_orden_servicio" | "numero_orden" | "id_proveedor" | "fecha_orden" | "fecha_entrega_prevista" | "subtotal" | "igv" | "total" | "estado" | "observaciones" | "fecha_registro" | "registrado_por" | "tiene_anticipo" | "procede_pago" | "fecha_procede_pago" | "auto_administrador" | "fecha_auto_administrador" | "jefe_proyecto" | "fecha_jefe_proyecto" | "auto_contabilidad" | "fecha_auto_contabilidad" | "has_anticipo" | "direccion" | "centro_costo_nivel1" | "centro_costo_nivel2" | "centro_costo_nivel3" | "condicion" | "moneda" | "tipo_cambio" | "hora_firma" | "usuario_firma" | "estado_firma" | "ruta_pdf" | "detraccion" | "porcentaje_valor_detraccion" | "valor_detraccion" | "tipo_detraccion" | "retencion" | "porcentaje_valor_retencion" | "valor_retencion" | "id_camion" | "almacen_central" | "url" | "url_cotizacion" | "url_factura" | "nro_factura" | "tipo_comprobante" | "nro_rh" | "url_comprobante_retencion" | "url_guia_remision_transportista" | "nro_serie" | "deleted_at" | "backend_logs" | "editado_por" | "fecha_edicion" | "formato_pdf_version" | "grupo_id" | "firma_genera", ExtArgs["result"]["ordenes_servicio"]>
+export type ordenes_servicioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_orden_servicio" | "numero_orden" | "id_proveedor" | "fecha_orden" | "anio" | "fecha_entrega_prevista" | "subtotal" | "igv" | "total" | "estado" | "observaciones" | "fecha_registro" | "registrado_por" | "tiene_anticipo" | "procede_pago" | "fecha_procede_pago" | "auto_administrador" | "fecha_auto_administrador" | "jefe_proyecto" | "fecha_jefe_proyecto" | "auto_contabilidad" | "fecha_auto_contabilidad" | "has_anticipo" | "direccion" | "centro_costo_nivel1" | "centro_costo_nivel2" | "centro_costo_nivel3" | "condicion" | "moneda" | "tipo_cambio" | "hora_firma" | "usuario_firma" | "estado_firma" | "ruta_pdf" | "detraccion" | "porcentaje_valor_detraccion" | "valor_detraccion" | "tipo_detraccion" | "retencion" | "porcentaje_valor_retencion" | "valor_retencion" | "id_camion" | "almacen_central" | "url" | "url_cotizacion" | "url_factura" | "nro_factura" | "tipo_comprobante" | "nro_rh" | "url_comprobante_retencion" | "url_guia_remision_transportista" | "nro_serie" | "deleted_at" | "backend_logs" | "editado_por" | "fecha_edicion" | "formato_pdf_version" | "grupo_id" | "firma_genera", ExtArgs["result"]["ordenes_servicio"]>
 export type ordenes_servicioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   detalles_orden_servicio?: boolean | Prisma.ordenes_servicio$detalles_orden_servicioArgs<ExtArgs>
   multifactura_detalle?: boolean | Prisma.ordenes_servicio$multifactura_detalleArgs<ExtArgs>
@@ -3314,6 +3365,7 @@ export type $ordenes_servicioPayload<ExtArgs extends runtime.Types.Extensions.In
     numero_orden: string
     id_proveedor: number
     fecha_orden: Date
+    anio: number | null
     fecha_entrega_prevista: Date | null
     subtotal: runtime.Decimal | null
     igv: runtime.Decimal | null
@@ -3745,6 +3797,7 @@ export interface ordenes_servicioFieldRefs {
   readonly numero_orden: Prisma.FieldRef<"ordenes_servicio", 'String'>
   readonly id_proveedor: Prisma.FieldRef<"ordenes_servicio", 'Int'>
   readonly fecha_orden: Prisma.FieldRef<"ordenes_servicio", 'DateTime'>
+  readonly anio: Prisma.FieldRef<"ordenes_servicio", 'Int'>
   readonly fecha_entrega_prevista: Prisma.FieldRef<"ordenes_servicio", 'DateTime'>
   readonly subtotal: Prisma.FieldRef<"ordenes_servicio", 'Decimal'>
   readonly igv: Prisma.FieldRef<"ordenes_servicio", 'Decimal'>

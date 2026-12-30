@@ -277,6 +277,7 @@ model ordenes_compra {
   numero_orden                String                       @unique(map: "numero_orden") @db.VarChar(50)
   id_proveedor                Int
   fecha_orden                 DateTime                     @db.Date
+  anio                        Int?                         @db.SmallInt
   fecha_entrega_prevista      DateTime?                    @db.Date
   subtotal                    Decimal?                     @default(0.00) @db.Decimal(10, 2)
   igv                         Decimal?                     @default(0.00) @db.Decimal(10, 2)
@@ -340,6 +341,7 @@ model ordenes_compra {
   @@index([grupo_id], map: "idx_grupo")
   @@index([estado], map: "idx_estado")
   @@index([fecha_orden], map: "idx_fecha_orden")
+  @@index([anio], map: "idx_anio")
   @@index([id_proveedor], map: "idx_proveedor")
   @@index([registrado_por], map: "registrado_por")
 }
@@ -498,6 +500,7 @@ model ordenes_servicio {
   numero_orden                String                         @unique(map: "numero_orden") @db.VarChar(50)
   id_proveedor                Int
   fecha_orden                 DateTime                       @db.Date
+  anio                        Int?                         @db.SmallInt
   fecha_entrega_prevista      DateTime?                      @db.Date
   subtotal                    Decimal?                       @default(0.00) @db.Decimal(10, 2)
   igv                         Decimal?                       @default(0.00) @db.Decimal(10, 2)
@@ -560,6 +563,7 @@ model ordenes_servicio {
   @@index([grupo_id], map: "idx_grupo")
   @@index([estado], map: "idx_estado")
   @@index([fecha_orden], map: "idx_fecha_orden")
+  @@index([anio], map: "idx_anio")
   @@index([id_proveedor], map: "idx_proveedor")
   @@index([registrado_por], map: "registrado_por")
 }

@@ -1206,6 +1206,13 @@ export class SearchService implements OnModuleInit {
         });
         continue;
       }
+      // El año equivale al rango de fecha_orden: no requiere reindexar
+      if (campo === 'anio') {
+        filterClauses.push({
+          range: { fecha_orden: { gte: `${valor}-01-01`, lte: `${valor}-12-31` } },
+        });
+        continue;
+      }
       // Rango de fecha de la orden (compra/servicio)
       if (campo === 'fecha_orden_desde') {
         filterClauses.push({ range: { fecha_orden: { gte: valor } } });
@@ -1752,6 +1759,7 @@ export class SearchService implements OnModuleInit {
     const where: Record<string, any> = {};
 
     if (filtros.estado) where.estado = filtros.estado;
+    if (filtros.anio) where.anio = Number(filtros.anio);
     if (filtros.fecha_registro) {
       const dia = String(filtros.fecha_registro);
       where.fecha_registro = {
